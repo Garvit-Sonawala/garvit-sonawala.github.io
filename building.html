@@ -16,9 +16,57 @@
 <title>Building &ndash; Garvit Sonawala</title>
 <meta name="description" content="Software built by Garvit Sonawala, including MindSort, a personal-assistant PWA, and CodeLore, a Claude Code documentation skill.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/nav-plain.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+<style>
+/* Same wrap, columns, type and links as the Research "Figures" rows. */
+body{overflow-x:clip}
+@media (min-width:861px){.wrap.many{align-items:start}.many figure{position:sticky;top:96px}}
+.wrap{position:relative;max-width:var(--maxw);margin:0 auto;padding:3.4rem 2rem 3rem;min-height:calc(100dvh - 76px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 4rem;align-items:center}
+.txt{position:relative;z-index:1;display:grid}
+.txt>*{grid-area:1/1;transition:opacity .35s,visibility 0s}
+.wrap.reading .home,.wrap:not(.reading) .item{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.lead{font:400 1.32rem/1.48 "Newsreader",serif;margin:0 0 2.2rem;text-wrap:pretty}
+.list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--border)}
+.list button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;align-items:baseline;width:100%;padding:.95rem 0;border-top:1px solid var(--border)}
+.list b{font:500 1.24rem/1.3 "Newsreader",serif;transition:color .15s}
+.list i{font:400 .78rem/1.6 "IBM Plex Mono",monospace;color:var(--muted-2)}
+.list span{grid-column:1/-1;color:var(--muted);font-size:.92rem;line-height:1.5}
+.list button:hover b,.list .hot b{color:var(--accent)}
+.list button:focus-visible,.acts :focus-visible,.ctl button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.item{align-self:center}
+.date{font-size:.78rem;color:var(--muted-2);margin:0 0 .7rem}
+.item h2{font-size:clamp(1.6rem,2.5vw,2.1rem);line-height:1.16}
+.role{margin:.55rem 0 1.3rem;color:var(--muted-2);font-size:.88rem;line-height:1.5}
+.r{color:var(--muted);line-height:1.65;font-size:.95rem;margin:0 0 1.4rem}
+.acts{display:flex;gap:1.5rem;flex-wrap:wrap}
+.acts button,.acts a{all:unset;cursor:pointer;color:var(--accent);font-size:.92rem;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-color:rgba(95,209,224,.35);text-underline-offset:5px}
+.acts button:hover,.acts a:hover{color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+figure{margin:0;min-width:0}
+#slot{position:relative;height:min(68vh,600px);min-height:430px}
+#slot canvas{position:absolute;display:block;touch-action:pan-y}
+.under{position:relative;z-index:1;display:flex;align-items:center;gap:1.2rem;min-height:44px;margin-top:.4rem}
+.ctl{display:none;gap:.5rem}
+.reading .ctl{display:flex}
+.ctl button{font:500 .86rem "Work Sans",sans-serif;color:var(--text);background:none;border:1px solid rgba(255,255,255,.3);border-radius:4px;min-height:44px;padding:0 1rem;cursor:pointer;white-space:nowrap}
+.ctl button:hover{border-color:#fff}
+.ctl button:disabled{opacity:.4;cursor:default}
+.fail figure{display:none}.fail .wrap{min-height:0}
+@media (max-width:860px){
+  .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:1.8rem 1.4rem 3.5rem;min-height:0}
+  .txt{display:contents}
+  .home{display:contents}
+  .lead{order:1;font-size:1.14rem;margin:0 0 1rem;position:relative;z-index:1}
+  figure{order:2;scroll-margin-top:12px}
+  .list{order:3;margin-top:1.4rem;position:relative;z-index:1}
+  .item{order:3;margin-top:1.6rem;position:relative;z-index:1}
+  #slot{height:min(92vw,430px);min-height:0}
+  .wrap:not(.reading) .item,.wrap.reading .list,.wrap:not(.reading) .under{display:none}
+}
+</style>
 </head>
 <body>
-
 <header class="topnav">
   <a href="index.html" class="wordmark">Garvit Sonawala</a>
   <nav class="navlinks">
@@ -38,35 +86,326 @@
     </a>
   </div>
 </header>
-
-<main class="building-main">
-  <p class="building-lead">
-    I like automating things that are repetitive, usually with some machine learning or computation doing the actual thinking, while still leaving the final call to you. Model a system well enough and you don't have to do the boring part by hand anymore.
-  </p>
-
-  <div class="project-block">
-    <h2 class="project-title">MindSort</h2>
-    <p class="project-sub mono">Voice &amp; text personal-assistant PWA</p>
-    <p class="project-desc">
-      MindSort is a Progressive Web App I designed and built end to end. You dump whatever's on your mind, typed or spoken, and it works out what you meant, a new task, something finished, or a reason to reshape today's plan, then sorts it into the right project on its own. Every morning it also acts like a personal assistant, suggesting what you should actually be working on, based on the patterns it's picked up over time rather than just due dates.
-    </p>
-    <a class="project-link" href="https://mind-sort-eight.vercel.app/" target="_blank">
-      Try it live
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
+<main class="wrap" id="wrap">
+  <h1 class="sr">Building</h1>
+  <div class="txt">
+    <div class="home">
+      <p class="lead">I like automating things that are repetitive, usually with some machine learning or computation doing the actual thinking, while still leaving the final call to you. Model a system well enough and you don't have to do the boring part by hand anymore.</p>
+      <ul class="list" id="list"></ul>
+    </div>
+    <div class="item" id="item" aria-live="polite"></div>
   </div>
-
-  <div class="project-block project-block-secondary">
-    <h3 class="project-title-small">CodeLore</h3>
-    <p class="project-desc">
-      A Claude Code skill that reconstructs a project's documentation, LaTeX writeup, README, decision log, architecture diagrams, straight from its git history and source, so the docs stay honest instead of drifting out of date.
-    </p>
-    <a class="project-link" href="https://github.com/Garvit-Sonawala/CodeLore" target="_blank">
-      View repository
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-  </div>
+  <figure>
+    <div id="slot" aria-hidden="true"></div>
+    <div class="under">
+      <div class="ctl"><button type="button" id="prev">Back</button><button type="button" id="next">Turn page</button></div>
+    </div>
+  </figure>
 </main>
 
+<script type="module">
+/* ==================================================================
+   THE BOOKS. To add one, copy a block and change it. New books fill the
+   middle board, then the upper board, then the space beside the cupboard.
+   cloth = cover colour, obi = paper band colour, t = thickness.
+   fig(ctx, p, ink, accent) draws the figure in a 800 x 560 box, p runs 0 to 1.
+   ================================================================== */
+const BOOKS = [
+  { name:'MindSort', kind:'App', cloth:'#964b4a', obi:'#e6d3b8', t:.66,
+    short:'Voice and text personal-assistant PWA',
+    text:"MindSort is a Progressive Web App I designed and built end to end. You dump whatever's on your mind, typed or spoken, and it works out what you meant, a new task, something finished, or a reason to reshape today's plan, then sorts it into the right project on its own. Every morning it also acts like a personal assistant, suggesting what you should actually be working on, based on the patterns it's picked up over time rather than just due dates.",
+    caption:'Loose thoughts go in on the left. They come out sorted into Now, Queued and Someday.',
+    steps:['Dump. Type or say whatever is on your mind.','Organize. It works out what you meant and files it.','Plan. Every morning it suggests what to work on.'],
+    table:['How a thought is sorted',[['Now','Stated urgency or a real deadline'],['Queued','Committed, no rush stated'],['Someday','A thought, not a plan']]],
+    link:'https://mind-sort-eight.vercel.app/', cta:'Try it live', fig:figMind },
+  { name:'CodeLore', kind:'Tool', cloth:'#707a60', obi:'#dcd6bd', t:.58,
+    short:'A Claude Code skill that writes documentation from git history',
+    text:"A Claude Code skill that reconstructs a project's documentation, LaTeX writeup, README, decision log, architecture diagrams, straight from its git history and source, so the docs stay honest instead of drifting out of date.",
+    caption:'Commits on the left are read in order and become a written page on the right.',
+    steps:['Read the git history and the source.','Work out what changed, and why.','Write the documents, then keep them current.'],
+    table:['What it writes',[['Writeup','Concept, architecture, dependencies'],['README','One-screen overview'],['Decisions','Dated log of why'],['Diagrams','Drawn from source']]],
+    link:'https://github.com/Garvit-Sonawala/CodeLore', cta:'View repository', fig:figLore },
+  { name:'This Website', kind:'Web', cloth:'#41607a', obi:'#d5dad6', t:.5,
+    short:'Hand-written HTML, CSS and JavaScript',
+    text:'A personal site with three pages, written in plain HTML, CSS and JavaScript and served straight from a GitHub repository. The Building page is this shelf. It grows by one book at a time.',
+    caption:'One home page leads to two others. Each finished project becomes a book on the shelf.',
+    steps:['Write plain files. There is no framework.','Push to GitHub. The site updates itself.','Finish a project. Bind it and shelve it.'],
+    table:['The three pages',[['About','Who I am'],['Research','Physics work and write-ups'],['Building','This shelf']]],
+    link:'https://github.com/Garvit-Sonawala/garvit-sonawala.github.io', cta:'View source', fig:figSite },
+];
+
+const $ = s => document.querySelector(s), wrap = $('#wrap');
+wrap.classList.toggle('many',BOOKS.length>5);
+BOOKS.forEach(v=>{ const li=document.createElement('li'); li.innerHTML=`<button type="button"><b>${v.name}</b><i>${v.kind}</i><span>${v.short}</span></button>`; v.btn=li.firstChild; $('#list').append(li); });
+const detail = v => { $('#item').innerHTML=`<p class="date mono">${v.kind}</p><h2>${v.name}</h2><p class="role">${v.short}</p><p class="r">${v.text}</p><div class="acts"><a href="${v.link}" target="_blank" rel="noopener">${v.cta}</a><button type="button" id="shut">Return to shelf</button></div>`; };
+
+let THREE;
+try {
+  THREE = await import('three');
+  await Promise.all(['500 40px Newsreader','400 40px Newsreader','italic 400 40px Newsreader','500 30px "IBM Plex Mono"'].map(f=>document.fonts.load(f)));
+  start();
+} catch (e) { // no WebGL or no network: the text works without the shelf
+  console.error(e); document.body.classList.add('fail');
+  BOOKS.forEach(v=>v.btn.onclick=()=>{ detail(v); wrap.classList.add('reading'); $('#shut').onclick=()=>{ wrap.classList.remove('reading'); v.btn.focus(); }; $('#shut').focus(); });
+}
+
+/* =========================== figures =========================== */
+function seg(p,a,b){ return Math.max(0,Math.min(1,(p-a)/(b-a))); }
+function ez(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; }
+function figMind(c,p,ink,acc){
+  const L=[[70,90,110,-38,560,110,130],[210,60,80,52,560,150,90],[120,220,130,18,560,260,150],[260,190,70,-66,560,300,80],[80,350,90,74,560,410,110],[230,330,120,-20,560,450,140],[150,460,80,30,700,150,60],[290,450,60,-50,660,410,0]];
+  c.lineCap='round'; c.lineWidth=3; c.setLineDash([2,9]); c.strokeStyle=ink; // dotted: where each thought started
+  L.slice(0,7).forEach(([x,y,l,a])=>{ const r=a*Math.PI/180,X=x+l/2; c.beginPath(); c.moveTo(X-Math.cos(r)*l/2,y-Math.sin(r)*l/2); c.lineTo(X+Math.cos(r)*l/2,y+Math.sin(r)*l/2); c.stroke(); });
+  c.setLineDash([]); c.lineWidth=2.5; c.beginPath(); c.moveTo(405,270); c.lineTo(485,270); c.moveTo(471,260); c.lineTo(485,270); c.lineTo(471,280); c.stroke(); c.lineWidth=9;
+  L.slice(0,7).forEach(([x,y,l,a,X,Y,l2],i)=>{ const k=ez(seg(p,.08+i*.07,.5+i*.07)), r=a*Math.PI/180*(1-k), cx=(x+l/2)*(1-k)+(X+l2/2)*k, cy=y*(1-k)+Y*k-Math.sin(k*Math.PI)*60, h=(l*(1-k)+l2*k)/2; c.strokeStyle=i%3===0?acc:ink; c.beginPath(); c.moveTo(cx-Math.cos(r)*h,cy-Math.sin(r)*h); c.lineTo(cx+Math.cos(r)*h,cy+Math.sin(r)*h); c.stroke(); });
+  c.lineWidth=2.5; c.strokeStyle=ink; c.fillStyle=ink; [[50,'Now'],[200,'Queued'],[350,'Someday']].forEach(([y,t])=>{ c.strokeRect(520,y,260,135); c.font='italic 400 27px Newsreader'; c.textAlign='left'; c.fillText(t,535,y+32); });
+}
+function figLore(c,p,ink,acc){
+  c.lineCap='round'; c.lineWidth=5; c.strokeStyle=ink; const y=40+480*seg(p,0,.5);
+  c.beginPath(); c.moveTo(130,40); c.lineTo(130,y); c.stroke();
+  const b=seg(p,.12,.45); c.strokeStyle=acc; c.beginPath(); for(let i=0;i<=40*b;i++){ const t=i/40, yy=130+270*t, x=130+130*Math.sin(Math.PI*t)**.6; i?c.lineTo(x,yy):c.moveTo(x,yy); } c.stroke();
+  [[130,60],[130,130],[248,200],[256,300],[130,400],[130,500]].forEach(([x,Y],i)=>{ if(y<Y) return; c.beginPath(); c.arc(x,Y,15,0,7); c.fillStyle=i===2||i===3?acc:ink; c.fill(); });
+  c.lineWidth=2.5; c.strokeStyle=ink; c.strokeRect(480,40,270,480);
+  c.lineWidth=5; [[95,150],[135,200],[165,190],[195,205],[255,110],[295,200],[325,180],[355,205],[415,130],[455,200]].forEach(([Y,l],i)=>{ const k=seg(p,.42+i*.05,.55+i*.05); if(!k) return; c.strokeStyle=[0,4,8].includes(i)?acc:ink; c.beginPath(); c.moveTo(515,Y); c.lineTo(515+l*k,Y); c.stroke(); });
+  c.strokeStyle=ink; c.lineWidth=2.5; const a=seg(p,.35,.5); if(a){ c.beginPath(); c.moveTo(320,280); c.lineTo(320+120*a,280); c.moveTo(320+120*a-14,270); c.lineTo(320+120*a,280); c.lineTo(320+120*a-14,290); c.stroke(); }
+}
+function figSite(c,p,ink,acc){
+  c.lineWidth=3; c.strokeStyle=ink; c.fillStyle=ink; c.textAlign='center'; c.font='italic 400 27px Newsreader';
+  const bx=(x,y,t,k)=>{ if(!k) return; c.globalAlpha=k; c.strokeRect(x,y,190,120); c.beginPath(); c.moveTo(x,y+26); c.lineTo(x+190,y+26); c.stroke(); c.fillText(t,x+95,y+82); c.globalAlpha=1; };
+  bx(60,220,'About',seg(p,0,.12)); const l=seg(p,.12,.32); c.beginPath(); c.moveTo(250,265); c.lineTo(250+110*l,265-140*l); c.moveTo(250,295); c.lineTo(250+110*l,295+130*l); c.stroke();
+  bx(360,65,'Research',seg(p,.3,.42)); bx(360,365,'Building',seg(p,.3,.42));
+  const s=seg(p,.42,.6); c.lineWidth=5; c.beginPath(); c.moveTo(590,485); c.lineTo(590+190*s,485); c.stroke();
+  [[600,30,130],[636,26,122],[668,22,114]].forEach(([x,w,h],i)=>{ const k=ez(seg(p,.55+i*.11,.75+i*.11)); if(!k) return; c.globalAlpha=k; c.fillStyle=i===2?acc:ink; c.fillRect(x,482-h-(1-k)*90,w,h); c.globalAlpha=1; });
+}
+
+
+/* =========================== scene =========================== */
+function start(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, H=2.62, D=1.86, B=.04, PH=H*.968, PD=D*.975, FOV=24, T2=Math.tan(FOV*Math.PI/360);
+  const SW=8.3, SH=6.75, YA=2.06, YB=3.08, TH=.12, ZF=.16, ZB=-2.0;   // shelf width, height, the two staggered boards, board thickness, front, wall
+  const R = new THREE.WebGLRenderer({antialias:true,alpha:true}); R.setPixelRatio(Math.min(devicePixelRatio,2)); R.shadowMap.enabled=true; R.shadowMap.autoUpdate=false; R.shadowMap.type=THREE.PCFSoftShadowMap; R.toneMapping=THREE.NeutralToneMapping; R.toneMappingExposure=1;
+  const slot=$('#slot'), el=R.domElement; slot.append(el);
+  const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(FOV,1,.1,120);
+  const maxA=R.capabilities.getMaxAnisotropy();
+
+  /* ---- textures, all drawn here, no image files ---- */
+  const cv=(w,h)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; return [c,c.getContext('2d')]; };
+  const tex=(c,srgb=true)=>{ const t=new THREE.CanvasTexture(c); if(srgb) t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=maxA; return t; };
+  let sd=11; const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const [wc,wx]=cv(256,256); wx.fillStyle='#808080'; wx.fillRect(0,0,256,256);          // cloth weave, used as bump
+  for(let y=0;y<64;y++) for(let x=0;x<64;x++){ const v=110+((x+y)%2?55:0)+rnd()*60; wx.fillStyle=`rgb(${v},${v},${v})`; (x+y)%2?wx.fillRect(x*4,y*4+1,4,2.6):wx.fillRect(x*4+1,y*4,2.6,4); }
+  const weave=(rx,ry)=>{ const t=tex(wc,false); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(rx,ry); return t; };
+  const [hc,hx]=cv(2048,512); hx.fillStyle='#c4a27a'; hx.fillRect(0,0,2048,512);        // cypress: straight, fine, even grain
+  for(let y=0;y<512;y+=3+rnd()*9){ const a=.08+rnd()*.2,w=.6+rnd()*2.2,f=rnd()*6; hx.strokeStyle='#8a6444'; hx.globalAlpha=a; hx.lineWidth=w; hx.beginPath(); for(let k=0;k<=2048;k+=64) hx.lineTo(k,y+Math.sin(k/2048*Math.PI*2+f)*2.5); hx.stroke(); }
+  for(let i=0;i<500;i++){ hx.globalAlpha=.05+rnd()*.06; hx.fillStyle=rnd()<.5?'#e6c597':'#6d4727'; hx.fillRect(rnd()*2048,rnd()*512,40+rnd()*200,1); } hx.globalAlpha=1;
+  const woodMat=(len,wid)=>{ const t=tex(hc); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(len/7,wid/2.2); t.offset.set(rnd(),rnd()); return new THREE.MeshStandardMaterial({map:t,roughness:.72}); };
+  const [ec,ex]=cv(64,512); ex.fillStyle='#ddd2ba'; ex.fillRect(0,0,64,512); for(let i=0;i<512;i+=2){ ex.fillStyle=`rgba(80,55,25,${rnd()*.36})`; ex.fillRect(0,i,64,1); }
+  const edge=tex(ec), edgeV=tex(ec); edgeV.rotation=Math.PI/2; edgeV.center.set(.5,.5);
+
+  /* cloth face with paper label, paper band and binding thread */
+  const PAPER='#e9e1cd', INK='#1f1b16', THREAD='#e4dac4';
+  function face(w,h,color,draw){ const [c,x]=cv(w,h); x.fillStyle=color; x.fillRect(0,0,w,h);
+    for(let i=0;i<w*h/700;i++){ x.fillStyle=rnd()<.5?'rgba(255,255,255,.04)':'rgba(0,0,0,.06)'; x.fillRect(rnd()*w,rnd()*h,1+rnd()*3,1+rnd()*8); }
+    x.textAlign='center'; x.textBaseline='middle'; draw(x);
+    return new THREE.MeshStandardMaterial({map:tex(c),roughness:.88,bumpMap:weave(w/170,h/170),bumpScale:.5}); }
+  const paperRect=(x,X,Y,w,h,c)=>{ x.fillStyle='rgba(0,0,0,.28)'; x.fillRect(X-2,Y-1,w+5,h+5); x.fillStyle=c; x.fillRect(X,Y,w,h); for(let i=0;i<w*h/500;i++){ x.fillStyle=`rgba(120,95,60,${rnd()*.09})`; x.fillRect(X+rnd()*(w-9),Y+rnd()*(h-2),3+rnd()*6,1); } };
+  const HOLES=[.055,.33,.665,.945];
+  function thread(x,X,Y,X2,Y2){ x.lineCap='butt'; x.strokeStyle='rgba(0,0,0,.35)'; x.lineWidth=9; x.beginPath(); x.moveTo(X,Y+3); x.lineTo(X2,Y2+3); x.stroke(); x.strokeStyle=THREAD; x.lineWidth=6; x.beginPath(); x.moveTo(X,Y); x.lineTo(X2,Y2); x.stroke(); }
+  const fit=(x,t,max,fs,wt=500)=>{ x.font=`${wt} ${fs}px Newsreader`; fs*=Math.min(1,max/x.measureText(t).width); x.font=`${wt} ${fs}px Newsreader`; return fs; };
+  function spineMat(v){ const k=620,w=Math.round(v.t*k),h=Math.round(H*k);
+    return face(w,h,v.cloth,x=>{ HOLES.forEach(y=>thread(x,0,h*y,w,h*y));
+      const lw=w*.62,y0=h*.1,y1=h*.7; paperRect(x,(w-lw)/2,y0,lw,y1-y0,PAPER); x.strokeStyle='rgba(31,27,22,.6)'; x.lineWidth=2.5; x.strokeRect((w-lw)/2+11,y0+11,lw-22,y1-y0-22);
+      x.save(); x.translate(w/2,(y0+y1)/2); x.rotate(Math.PI/2); x.fillStyle=INK; const fs=fit(x,v.name,y1-y0-90,lw*.74); x.fillText(v.name,0,fs*.05); x.restore();
+      paperRect(x,0,h*.765,w,h*.135,v.obi); x.fillStyle=INK; x.font=`500 ${w*.23}px Newsreader`; x.fillText(v.kind,w/2,h*.836); }); }
+  function coverMat(v){ const w=930,h=1310; return face(w,h,v.cloth,x=>{
+      const e=62; x.save(); HOLES.forEach(y=>thread(x,0,h*y,e,h*y)); thread(x,e,h*HOLES[0]-3,e,h*HOLES[3]+3); x.restore();   // stitched binding
+      paperRect(x,250,150,520,330,PAPER); x.strokeStyle='rgba(31,27,22,.6)'; x.lineWidth=3; x.strokeRect(266,166,488,298); x.fillStyle=INK; fit(x,v.name,430,118); x.fillText(v.name,510,296); x.font='400 36px Newsreader'; x.fillText('Garvit Sonawala',510,396);
+      x.save(); x.translate(510-240,570); x.scale(.6,.6); v.fig(x,1,THREAD,THREAD); x.restore(); x.textBaseline='middle'; x.textAlign='center';
+      paperRect(x,0,h*.765,w,h*.135,v.obi); x.fillStyle=INK; fit(x,v.short,w-150,44,400); x.fillText(v.short,w/2+10,h*.834); }); }
+
+  /* ---- printed pages ---- */
+  const PW=1000, PHH=1396;
+  function para(x,t,X,Y,W,lh){ let line=''; t.split(' ').forEach(w=>{ if(x.measureText(line+w).width>W){ x.fillText(line,X,Y); Y+=lh; line=''; } line+=w+' '; }); x.fillText(line,X,Y); return Y+lh; }
+  function page(v,n,draw){ const [c,x]=cv(PW,PHH); x.fillStyle='#f0e8d6'; x.fillRect(0,0,PW,PHH); for(let i=0;i<1300;i++){ x.strokeStyle=`rgba(130,105,70,${rnd()*.12})`; x.lineWidth=1; const a=rnd()*PW,b=rnd()*PHH; x.beginPath(); x.moveTo(a,b); x.lineTo(a+rnd()*26-13,b+rnd()*14-7); x.stroke(); } // washi fibres
+    const left=n%2===0, g=x.createLinearGradient(left?PW:0,0,left?PW-170:170,0); g.addColorStop(0,'rgba(70,45,20,.36)'); g.addColorStop(1,'rgba(70,45,20,0)'); x.fillStyle=g; x.fillRect(0,0,PW,PHH);
+    if(draw){ x.fillStyle=x.strokeStyle=INK; x.textBaseline='alphabetic'; x.textAlign='left'; draw(x); x.font='400 40px Newsreader'; x.textAlign=left?'left':'right'; x.fillText(n,left?90:PW-90,PHH-80); }
+    return [c,x]; }
+  function pagesOf(v){ if(v.pg) return v.pg;
+    const p0=page(v,2,x=>{ fit(x,v.name,820,150); x.fillText(v.name,90,560); x.fillRect(90,620,820,2); x.font='400 56px Newsreader'; para(x,v.short,90,710,800,74); x.fillText('Garvit Sonawala',90,1180); });
+    const p1=page(v,3,x=>{ x.font='400 50px Newsreader'; para(x,v.caption,90,940,820,68); });
+    const p2=page(v,4,x=>{ x.font='500 68px Newsreader'; x.fillText('How it works',90,230); let y=370; v.steps.forEach((s,i)=>{ x.font='500 56px Newsreader'; x.fillText(i+1,90,y); x.font='400 56px Newsreader'; y=para(x,s,170,y,740,74)+52; }); });
+    const p3=page(v,5,x=>{ x.font='500 68px Newsreader'; x.fillText(v.table[0],90,230); x.fillRect(90,284,820,4); let y=370; v.table[1].forEach(([a,b],i)=>{ x.font='500 52px Newsreader'; x.fillText(a,90,y); x.font='400 50px Newsreader'; y=para(x,b,370,y,550,64)+34; if(i<v.table[1].length-1) x.fillRect(90,y-66,820,1.5); }); x.fillRect(90,y-66,820,4); });
+    const [fc,fx]=cv(PW,PHH), t1=tex(fc);
+    v.drawFig=p=>{ fx.setTransform(1,0,0,1,0,0); fx.drawImage(p1[0],0,0); fx.setTransform(1,0,0,1,100,240); v.fig(fx,p,INK,v.cloth); t1.needsUpdate=true; }; v.drawFig(0);
+    return v.pg=[tex(p0[0]),t1,tex(p2[0]),tex(p3[0])]; }
+  const blankL=tex(page(BOOKS[0],2)[0]), blankR=tex(page(BOOKS[0],3)[0]);
+
+  /* ---- shelf ---- */
+  const mesh=(g,m,x,y,z,p=scene)=>{ const o=new THREE.Mesh(g,m); o.position.set(x,y,z); o.castShadow=o.receiveShadow=true; p.add(o); return o; };
+  const DP=ZF-ZB, ZM=(ZF+ZB)/2;
+  const flat=(x0,x1,y,front=ZF)=>{ const d=front-ZB, m=woodMat(x1-x0,d), f=woodMat(x1-x0,TH), e=woodMat(d,TH); return mesh(new THREE.BoxGeometry(x1-x0,TH,d),[e,e,m,m,f,f],(x0+x1)/2,y-TH/2,ZB+d/2); };
+  const upright=(x,y0,y1,w=TH,d=DP,front=ZF)=>{ const g=new THREE.BoxGeometry(y1-y0,w,d), m=woodMat(y1-y0,d), f=woodMat(y1-y0,w), o=mesh(g,[f,f,m,m,f,f],x,(y0+y1)/2,front-d/2); o.rotation.z=Math.PI/2; return o; };
+  const IN=.05;
+  flat(-.28,SW+.28,SH+TH,ZF+.1); flat(-TH/2,SW+TH/2,0,ZF);                    // top board runs past the posts
+  upright(0,0,SH); upright(SW,0,SH);
+  flat(TH/2,4.95,YA,ZF-IN); flat(3.35,SW-TH/2,YB,ZF-IN);                       // staggered pair
+  upright(3.95,YA,YB-TH,.13,.13,ZF-IN-.08); upright(3.95,YA,YB-TH,.13,.13,ZB+.3); // short struts between them
+  { const s=new THREE.Shape(); s.moveTo(0,0); s.lineTo(.1,0); s.quadraticCurveTo(.02,.05,-.09,.17); s.quadraticCurveTo(-.1,.07,-.06,0); s.closePath(); // raised lip on the upper board
+    const g=new THREE.ExtrudeGeometry(s,{depth:DP-IN,bevelEnabled:false}); mesh(g,new THREE.MeshStandardMaterial({color:'#bd9a70',roughness:.7}),3.41,YB,ZB); }
+  upright(4.95-TH/2,0,YA-TH,TH,DP-IN,ZF-IN);
+
+  /* cupboard door: hemp-leaf lattice in front of lit paper */
+  { const x0=TH/2+.02,x1=4.95-TH-.02,y0=.02,y1=YA-TH-.02,z=ZF-.16,fr=.11; const w=x1-x0,h=y1-y0;
+    const [gc,gx]=cv(512,256), gg=gx.createRadialGradient(256,150,10,256,150,300); gg.addColorStop(0,'#ffe2b0'); gg.addColorStop(1,'#c98f55'); gx.fillStyle=gg; gx.fillRect(0,0,512,256); for(let i=0;i<900;i++){ gx.strokeStyle=`rgba(120,70,30,${rnd()*.16})`; const a=rnd()*512,b=rnd()*256; gx.beginPath(); gx.moveTo(a,b); gx.lineTo(a+rnd()*22-11,b+rnd()*10-5); gx.stroke(); }
+    const t=tex(gc); mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({color:'#4a3c2c',map:t,emissive:'#ffffff',emissiveMap:t,emissiveIntensity:.42,roughness:1}),(x0+x1)/2,(y0+y1)/2,z-.07).castShadow=false;
+    const mid=(x0+x1)/2; [[x0,x1,y0+fr],[x0,x1,y1]].forEach(([a,b,y])=>mesh(new THREE.BoxGeometry(b-a,fr,.1),woodMat(b-a,fr),(a+b)/2,y-fr/2,z)); [x0+fr/2,mid,x1-fr/2].forEach(x=>upright(x,y0+fr,y1-fr,fr,.1,z+.05));
+    const s=.52, hh=s*Math.sqrt(3)/2, segs=[]; const X0=x0+fr,X1=x1-fr,Y0=y0+fr,Y1=y1-fr;
+    const clip=(ax,ay,bx,by)=>{ let a=0,b=1; const dx=bx-ax,dy=by-ay; for(const [p,q] of [[-dx,ax-X0],[dx,X1-ax],[-dy,ay-Y0],[dy,Y1-ay]]){ if(Math.abs(p)<1e-9){ if(q<0) return; } else { const r=q/p; p<0?a=Math.max(a,r):b=Math.min(b,r); } } if(b-a>1e-3) segs.push([ax+a*dx,ay+a*dy,ax+b*dx,ay+b*dy]); };
+    for(let r=-1;r<6;r++) for(let c=-1;c<12;c++){ const ox=X0+c*s+(r&1?s/2:0), oy=Y0+r*hh-.04, tri=(p)=>{ const gX=(p[0][0]+p[1][0]+p[2][0])/3,gY=(p[0][1]+p[1][1]+p[2][1])/3; p.forEach(q=>clip(gX,gY,q[0],q[1])); };
+      const a=[ox,oy],b=[ox+s,oy],u=[ox+s/2,oy+hh],l=[ox-s/2,oy+hh]; clip(...a,...b); clip(...a,...u); clip(...a,...l); tri([a,b,u]); tri([a,u,l]); }
+    const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:'#b8946a',roughness:.75}),segs.length), o=new THREE.Object3D();
+    segs.forEach(([a,b,c,d],i)=>{ o.position.set((a+c)/2,(b+d)/2,z-.01); o.rotation.z=Math.atan2(d-b,c-a); o.scale.set(Math.hypot(c-a,d-b)+.012,.026,.06); o.updateMatrix(); im.setMatrixAt(i,o.matrix); }); im.castShadow=im.receiveShadow=true; scene.add(im); }
+
+  /* wall: dark plaster that fades into the page colour */
+  { const [c,x]=cv(1024,1024), I=x.createImageData(1024,1024); for(let i=0;i<I.data.length;i+=4){ const n=rnd()*16; I.data[i]=62+n; I.data[i+1]=65+n; I.data[i+2]=70+n; I.data[i+3]=255; } x.putImageData(I,0,0); for(let i=0;i<1600;i++){ x.strokeStyle=rnd()<.5?'rgba(255,240,215,.05)':'rgba(0,0,0,.1)'; const a=rnd()*1024,b=rnd()*1024; x.beginPath(); x.moveTo(a,b); x.lineTo(a+rnd()*26-13,b+rnd()*14-7); x.stroke(); }
+    const [ac,ax]=cv(512,512), g=ax.createRadialGradient(256,256,60,256,256,256); g.addColorStop(0,'#fff'); g.addColorStop(.5,'#8a8a8a'); g.addColorStop(1,'#000'); ax.fillStyle=g; ax.fillRect(0,0,512,512);
+    const m=mesh(new THREE.PlaneGeometry(17,14),new THREE.MeshStandardMaterial({map:tex(c),alphaMap:tex(ac,false),transparent:true,roughness:1,depthWrite:false}),SW/2,SH/2,ZB); m.castShadow=false; m.renderOrder=-1; }
+
+  /* ---- small things on the shelf ---- */
+  const lathe=(pts,m,x,y,z,n=48)=>mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(...p)),n,-Math.PI),m,x,y,z);
+  const daruma=new THREE.Group(); daruma.position.set(6.05,YB,-.62); scene.add(daruma);
+  { const [c,x]=cv(1024,512); x.fillStyle='#a8322a'; x.fillRect(0,0,1024,512); for(let i=0;i<2600;i++){ x.fillStyle=rnd()<.5?'rgba(255,190,150,.05)':'rgba(60,0,0,.07)'; x.fillRect(rnd()*1024,rnd()*512,2+rnd()*8,1+rnd()*2); }
+    const el_=(X,Y,a,b,f)=>{ x.fillStyle=f; x.beginPath(); x.ellipse(X,Y,a,b,0,0,7); x.fill(); };
+    el_(512,206,132,122,'#d9ab5a'); el_(512,208,122,112,'#efe2c8');                                    // face
+    x.lineCap='round'; x.strokeStyle='#241c18'; const br=(d)=>{ x.lineWidth=14; x.beginPath(); x.moveTo(512+d*30,136); x.quadraticCurveTo(512+d*62,108,512+d*92,132); x.stroke(); x.lineWidth=8; x.beginPath(); x.moveTo(512+d*62,262); x.quadraticCurveTo(512+d*86,268,512+d*94,244); x.stroke(); }; br(1); br(-1);
+    [-1,1].forEach(d=>{ el_(512+d*50,196,32,35,'#241c18'); el_(512+d*50,196,28,31,'#fbf7ee'); el_(512+d*78,240,17,11,'rgba(214,110,90,.45)'); }); el_(512-49,197,18,21,'#241c18'); el_(512-43,189,5,6,'#fbf7ee');   // one eye painted, one to go
+    el_(512,234,10,7,'#c88a72'); x.lineWidth=6; x.beginPath(); x.moveTo(488,258); x.quadraticCurveTo(512,282,536,258); x.stroke();
+    x.strokeStyle='#e0b766'; x.lineWidth=10; [-1,1].forEach(d=>{ [0,1].forEach(k=>{ x.beginPath(); x.arc(512+d*(170+k*52),330+k*34,40,d>0?2.4:.7,d>0?5.6:3.9); x.stroke(); }); }); x.beginPath(); x.moveTo(452,372); x.quadraticCurveTo(512,404,572,372); x.moveTo(466,412); x.quadraticCurveTo(512,438,558,412); x.stroke();
+    const pr=[]; for(let i=0;i<=28;i++){ const t=i/28,a=-Math.PI/2+t*Math.PI; pr.push([Math.max(.0001,Math.cos(a)*(.6-.05*Math.sin(a))),.56+Math.sin(a)*.6]); } pr[0][1]=0; pr[1][1]=.0;
+    const m=lathe(pr,new THREE.MeshStandardMaterial({map:tex(c),roughness:.5}),0,0,0,64); daruma.add(m); }
+  { const glaze=new THREE.MeshStandardMaterial({color:'#7f9a93',roughness:.32,side:THREE.DoubleSide});                                 // bud vase
+    lathe([[.0001,0],[.2,0],[.3,.1],[.36,.3],[.33,.52],[.2,.72],[.1,.86],[.085,1.05],[.12,1.14],[.1,1.13],[.07,1.04]],glaze,7.35,YB,-.75);
+    const g=new THREE.Group(); g.position.set(7.35,YB+1,-.75); scene.add(g); const bark=new THREE.MeshStandardMaterial({color:'#4b382c',roughness:.95});
+    const tw=(p,r)=>{ const q=new THREE.CatmullRomCurve3(p.map(a=>new THREE.Vector3(...a))); mesh(new THREE.TubeGeometry(q,24,r,6),bark,0,0,0,g); return q; };
+    const a=tw([[0,-.1,0],[-.04,.4,.02],[-.26,.78,.08],[-.34,1.15,.05],[-.62,1.5,.1]],.024), b=tw([[-.1,.55,.04],[.12,.82,.1],[.2,1.1,.12]],.016);
+    const pet=new THREE.MeshStandardMaterial({color:'#f1dcd8',roughness:.8,side:THREE.DoubleSide}), yel=new THREE.MeshStandardMaterial({color:'#d8a94a'}), pg=new THREE.SphereGeometry(.052,12,8);
+    [[a,.42,1],[a,.68,.85],[a,.86,1.1],[a,1,.6],[b,.62,.9],[b,1,1]].forEach(([q,t,s],i)=>{ const f=new THREE.Group(); f.position.copy(q.getPoint(t)); f.position.z+=.03; f.rotation.set(-.2+rnd()*.4,rnd()*.7-.35,rnd()*6); f.scale.setScalar(s); g.add(f); for(let k=0;k<5;k++){ const p=mesh(pg,pet,Math.cos(k*1.2566)*.058,Math.sin(k*1.2566)*.058,0,f); p.scale.z=.35; } mesh(pg,yel,0,0,.02,f).scale.set(.4,.4,.4); }); }
+  { const [c,x]=cv(512,256); x.fillStyle='#8d8272'; x.fillRect(0,0,512,256); for(let i=0;i<700;i++){ x.fillStyle=rnd()<.6?'rgba(50,38,28,.35)':'rgba(255,240,215,.2)'; x.fillRect(rnd()*512,rnd()*256,1+rnd()*3,1+rnd()*3); } x.fillStyle='#e3dccb'; x.beginPath(); x.moveTo(0,0); for(let i=0;i<=512;i+=16) x.lineTo(i,118+Math.sin(i/512*Math.PI*4)*16+Math.sin(i/512*Math.PI*14)*7); x.lineTo(512,0); x.fill();  // tea cup, dipped glaze
+    lathe([[.0001,0],[.22,0],[.24,.05],[.31,.12],[.35,.35],[.36,.68],[.33,.68],[.32,.35],[.2,.12],[.0001,.1]],new THREE.MeshStandardMaterial({map:tex(c),roughness:.5,side:THREE.DoubleSide}),7.3,0,-.5); }
+
+  /* ---- one book ----
+     frame: spine at x=0 facing -x, pages run to +x, front cover faces +z.
+     on the shelf yaw is +90deg, cover to viewer is 0, open to viewer is -90deg */
+  const paper=new THREE.MeshStandardMaterial({color:'#ebe2ce',roughness:.95}), eA=new THREE.MeshStandardMaterial({map:edge,roughness:.95}), eB=new THREE.MeshStandardMaterial({map:edgeV,roughness:.95}), ribbon=new THREE.MeshStandardMaterial({color:'#5fd1e0',roughness:.7,side:THREE.DoubleSide});
+  function make(v,i){
+    const T=v.t, o=new THREE.Group(), g=new THREE.Group(); o.add(g); scene.add(o);
+    const cloth=new THREE.MeshStandardMaterial({color:v.cloth,roughness:.88,bumpMap:weave(7,10),bumpScale:.8});
+    const sg=new THREE.PlaneGeometry(T,H,20,1), P=sg.attributes.position; for(let k=0;k<P.count;k++){ const u=P.getX(k)/T*2; P.setZ(k,.035*Math.sqrt(Math.max(0,1-u*u*.95))-.006); } sg.computeVertexNormals();
+    const spine=mesh(sg,spineMat(v),0,H/2,0,g); spine.rotation.y=-Math.PI/2; spine.material.side=THREE.DoubleSide;
+    const half=(s)=>{ const h=new THREE.Group(); g.add(h); const th=T/2-B;
+      const m=s>0?[cloth,cloth,cloth,cloth,coverMat(v),paper]:cloth; mesh(new THREE.BoxGeometry(D+.04,H,B),m,(D+.04)/2-.006,H/2,s*(T/2-B/2),h);
+      mesh(new THREE.BoxGeometry(PD,PH,th),[eB,paper,eA,eA,paper,paper],PD/2,H/2,s*(th/2+.001),h);
+      const pg=mesh(new THREE.PlaneGeometry(PD,PH),new THREE.MeshStandardMaterial({map:s>0?blankL:blankR,roughness:.95}),PD/2,H/2,s>0?-.002:.002,h); if(s>0) pg.rotation.y=Math.PI; pg.castShadow=false; h.pg=pg; return h; };
+    const F=half(1), K=half(-1);
+    mesh(new THREE.PlaneGeometry(.07,.42),ribbon,.03,-.12,0,K).position.set(.09,-.13,.012);                 // bookmark in the site's cyan
+    const b={v,i,o,g,spine,F,K,T,yaw:Math.PI/2,open:0,x:0,y:0,pull:0,pv:0,pt:0,lean:0,lv:0,lt:0,active:false,intro:0};
+    o.traverse(m=>m.userData.b=b); const rb=K.children.at(-1); rb.visible=false;
+    b.pose=()=>{ g.rotation.y=b.yaw; F.rotation.y=-b.open*Math.PI/2; K.rotation.y=b.open*Math.PI/2; spine.position.x=-b.open*T/2; rb.visible=b.open>.5; };
+    b.pose(); return b;
+  }
+  const books=BOOKS.map(make);
+  { const boards=[{x:.16,y:YA,cap:2.95},{x:3.62,y:YB,cap:1.75},{x:5.1,y:0,cap:1.7}]; let r=0,x=0; books.forEach(b=>{ while(r<2&&x+b.T>boards[r].cap){ r++; x=0; } b.x=boards[r].x+x; b.y=boards[r].y; b.row=r; const p=books[b.i-1]; b.left=p&&p.row===r?p:null; x+=b.T+.012; }); }
+
+  /* ---- light: one warm lamp up and to the left, a cool fill from the page ---- */
+  const key=new THREE.SpotLight('#ffecd2',560,0,.42,.7,2); key.position.set(1.2,8.6,12.5); key.target.position.set(SW/2,SH/2-.3,-.6); key.castShadow=true; key.shadow.mapSize.set(2048,2048); key.shadow.camera.near=4; key.shadow.camera.far=26; key.shadow.bias=-.0005; key.shadow.normalBias=.025; scene.add(key,key.target);
+  scene.add(new THREE.HemisphereLight('#e6ebf0','#a08a74',1.7));
+  const glow=new THREE.PointLight('#ffb56b',2.2,4,2); glow.position.set(2.4,.9,1.1); scene.add(glow);
+  const read=new THREE.DirectionalLight('#fff1da',0); scene.add(read,read.target);
+  const scrim=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshBasicMaterial({color:'#08090b',transparent:true,opacity:0,depthWrite:false,toneMapped:false})); scrim.renderOrder=1; scrim.visible=false; scene.add(scrim);
+
+  /* ---- camera: the canvas is wider than its column so light can fade out, and the view is shifted to centre the shelf in the column ---- */
+  const base=new THREE.Vector3(SW/2,SH/2,30); let W=1,Hh=1,cw=1,cnx=0,cny=0; const narrow=()=>innerWidth<=860;
+  function frame(){ const s=slot.getBoundingClientRect(); cw=s.width; const L=Math.min(s.left,narrow()?s.left:360), Rr=Math.max(0,document.documentElement.clientWidth-s.right), top=narrow()?40:110, bot=narrow()?60:110; if(!cw||!s.height) return;
+    W=L+cw+Rr; Hh=s.height+top+bot; Object.assign(el.style,{left:-L+'px',top:-top+'px',width:W+'px',height:Hh+'px'}); R.setSize(W,Hh,false);
+    const pxu=Math.min(cw/(SW+.75),s.height/(SH+.5)); base.z=Hh/pxu/2/T2+ZF; const dx=L+cw/2-W/2, dy=top+s.height/2-Hh/2; cam.aspect=W/Hh; cam.setViewOffset(W,Hh,-dx,-dy,W,Hh); cnx=dx/W*2; still=0; }
+  const readAt=()=>{ const d=Math.max((2*D+.2)*Hh/(2*T2*cw),(H+.25)*Hh/(2*T2*(Hh-(narrow()?100:220)))); return {d,z:base.z-d}; };
+
+  /* ---- timeline helpers ---- */
+  const tweens=new Set(), io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, out=t=>1-Math.pow(1-t,3), wait=s=>tween(s,()=>{});
+  function tween(s,fn,e=io){ return new Promise(r=>{ if(reduce){ fn(1); return r(); } tweens.add({t:0,s,fn,e,r}); }); }
+  const mix=(a,b,k)=>a+(b-a)*k;
+
+  /* ---- turning leaves: a sheet that bends as it goes over ---- */
+  const N=22, pool=[]; const LV=new THREE.Group();
+  for(let i=0;i<7;i++){ const q=new THREE.PlaneGeometry(PD*.996,PH*.998,N,1), mk=s=>new THREE.MeshStandardMaterial({side:s,roughness:.95,map:blankR}); const a=new THREE.Mesh(q,mk(THREE.FrontSide)), z=new THREE.Mesh(q,mk(THREE.BackSide)); a.castShadow=true; a.receiveShadow=z.receiveShadow=true; a.visible=z.visible=false; LV.add(a,z); pool.push({q,a,z}); }
+  const flipped=new Map(), mir=t=>{ if(!flipped.has(t)){ const m=t.clone(); m.wrapS=THREE.RepeatWrapping; m.repeat.x=-1; m.offset.x=1; m.needsUpdate=true; flipped.set(t,m); t.mir=m; } return flipped.get(t); };
+  function shape(l,p,dir,off,op){ const A=l.q.attributes.position, ds=PD/N, bt=dir>0?-Math.PI/2+Math.PI*p:Math.PI/2-Math.PI*p, c=1.25*Math.sin(Math.PI*p)*dir; let x=off,z=0;
+    for(let k=0;k<=N;k++){ A.setXYZ(k,x,H/2+PH/2,z); A.setXYZ(k+N+1,x,H/2-PH/2,z); const al=Math.max(-Math.PI/2,Math.min(Math.PI/2,bt-c*(k/N)))*op; x+=Math.cos(al)*ds; z+=Math.sin(al)*ds; } A.needsUpdate=true; l.q.computeVertexNormals(); l.q.computeBoundingSphere(); }
+  async function turn(b,L,Rr,dir,k,dur){ b.g.add(LV); const oldL=b.F.pg.material.map, oldR=b.K.pg.material.map; dir>0?b.K.pg.material.map=Rr:b.F.pg.material.map=L;
+    const st=dur*.16, all=dur+st*(k-1); for(let i=0;i<k;i++){ const l=pool[i]; l.a.visible=l.z.visible=true; l.a.material.map=dir>0?(i?blankR:oldR):(i===k-1?Rr:blankR); l.z.material.map=mir(dir>0?(i===k-1?L:blankL):(i?blankL:oldL)); }
+    await tween(all,t=>{ for(let i=0;i<k;i++){ const p=io(Math.max(0,Math.min(1,(t*all-i*st)/dur))); shape(pool[i],p,dir,.004+.0035*((k-i)*(1-p)+i*p),b.open); } },t=>t);
+    b.F.pg.material.map=L; b.K.pg.material.map=Rr; pool.forEach(l=>l.a.visible=l.z.visible=false); }
+
+
+  /* ---- open and close ---- */
+  let cur=null, spread=0, busy=true, queued=null;   // a click during the arrival animation is kept, not lost
+  const ui=()=>{ $('#prev').disabled=spread===0; $('#next').disabled=spread===1; };
+  const showFig=v=>tween(1.9,p=>v.drawFig(p),t=>t);
+  const home=b=>({x:b.x+b.T/2,y:b.y,z:0}), OUT=D+.5;
+  async function open(b){ if(busy&&!cur) queued=b; if(busy||cur) return; queued=null; busy=true; cur=b; spread=0; b.active=true; setHot(null); const v=b.v, pg=pagesOf(v); v.drawFig(0);
+    detail(v); $('#shut').onclick=close; wrap.classList.add('reading'); ui(); if(narrow()) slot.parentNode.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    scrim.visible=true; const h=home(b), z0=b.pull*.3; neighbours();
+    await tween(.6,t=>{ b.o.position.set(h.x,h.y+t*.05,mix(z0,OUT,t)); b.o.rotation.z=b.lean*(1-t); b.o.rotation.x=Math.sin(t*Math.PI)*.04; });
+    const s=b.o.position.clone(), q=readAt(); scrim.position.set(base.x,base.y,q.z-2.1); read.position.set(base.x-1.5,base.y+3,q.z+7); read.target.position.set(base.x,base.y,q.z);
+    const put=k=>{ const c=Math.cos(b.yaw); b.o.rotation.x=0; b.o.position.set(mix(s.x,base.x,k)-D/2*c*k,mix(s.y,base.y-H/2,k)+Math.sin(k*Math.PI)*.12,mix(s.z,q.z,k)); }; b.put=put;
+    await tween(.95,t=>{ b.yaw=Math.PI/2*(1-t); b.pose(); put(t); scrim.material.opacity=.8*t; read.intensity=1.9*t; });
+    await wait(.45);
+    let rf; await tween(1.05,t=>{ b.open=t; b.yaw=-Math.PI/2*t; b.pose(); put(1); if(t>.55&&!rf) rf=turn(b,pg[0],pg[1],1,5,.62); }); await rf;
+    busy=false; showFig(v); $('#next').focus({preventScroll:true});
+  }
+  async function go(d){ if(busy||!cur||spread+d<0||spread+d>1) return; busy=true; spread+=d; ui(); const pg=cur.v.pg; if(spread===0) cur.v.drawFig(0); await turn(cur,pg[spread*2],pg[spread*2+1],d,1,1.05); busy=false; if(spread===0) showFig(cur.v); const f=$(d>0?'#prev':'#next'); if(document.activeElement===document.body||document.activeElement.disabled) f.focus({preventScroll:true}); }
+  async function close(){ if(busy||!cur) return; busy=true; const b=cur, h=home(b); wrap.classList.remove('reading'); let rf=turn(b,blankL,blankR,-1,4,.45); await wait(.3);
+    await tween(.75,t=>{ b.open=1-t; b.yaw=-Math.PI/2*(1-t); b.pose(); b.put(1); }); await rf;
+    const s=b.o.position.clone(); await tween(.85,t=>{ b.yaw=Math.PI/2*t; b.pose(); const c=Math.cos(b.yaw); b.o.position.set(mix(s.x+D/2,h.x,t)-D/2*c*(1-t),mix(s.y,h.y+.05,t),mix(s.z,OUT,t)); scrim.material.opacity=.8*(1-t); read.intensity=1.9*(1-t); });
+    scrim.visible=false; cur=null; neighbours();
+    await tween(.5,t=>b.o.position.set(h.x,h.y+.05*(1-t),mix(OUT,0,t)),t=>t*t*(3-2*t)); b.pull=b.pt=b.pv=b.lean=0; b.active=false; bump(b); busy=false; b.v.btn.focus({preventScroll:true}); }
+  function neighbours(){ books.forEach(b=>b.lt=cur&&b.left===cur?Math.min(.22,Math.asin(Math.min(.9,cur.T/H*.92))):0); }
+  function bump(b){ books.forEach(o=>{ if(o!==b&&o.row===b.row) o.pv+=.7/Math.abs(o.i-b.i); }); }
+
+  /* ---- input ---- */
+  const ray=new THREE.Raycaster(), mp=new THREE.Vector2(9,9), sm=new THREE.Vector2(); let hot=null, px=0,py=0,wob=0,wv=0;
+  const setHot=b=>{ hot=b; books.forEach(o=>o.v.btn.classList.toggle('hot',o===b)); };
+  const pick=e=>{ const r=el.getBoundingClientRect(); mp.set((e.clientX-r.x)/r.width*2-1,1-(e.clientY-r.y)/r.height*2); ray.setFromCamera(mp,cam); if(!cur&&ray.intersectObject(daruma,true)[0]) return {d:1}; const h=ray.intersectObjects(cur?[cur.o]:books.map(b=>b.o),true)[0]; return h?{b:h.object.userData.b||cur}:null; };
+  wrap.addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; px=e.clientX/innerWidth*2-1; py=e.clientY/innerHeight*2-1; });
+  el.addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; const h=pick(e); setHot(!cur&&h&&h.b||null); el.style.cursor=h?'pointer':''; });
+  el.addEventListener('pointerleave',()=>setHot(null));
+  el.addEventListener('click',e=>{ const h=pick(e); if(!cur){ if(h&&h.b) open(h.b); if(h&&h.d&&!reduce) wv+=mp.x-cnx>.28?3.4:-3.4; } else if(!h) close(); else go(mp.x>cnx?1:-1); });
+  books.forEach(b=>{ const n=b.v.btn; n.onclick=()=>open(b); n.onmouseenter=n.onfocus=()=>{ if(!cur) setHot(b); }; n.onmouseleave=n.onblur=()=>{ if(hot===b) setHot(null); }; });
+  $('#next').onclick=()=>go(1); $('#prev').onclick=()=>go(-1);
+  addEventListener('keydown',e=>{ if(!cur) return; if(e.key==='Escape') close(); if(e.key==='ArrowRight') go(1); if(e.key==='ArrowLeft') go(-1); });
+
+  /* ---- loop ---- */
+  let last=0, seen=true, still=0, lastSig=''; new IntersectionObserver(x=>seen=x[0].isIntersecting).observe(el);
+  function tick(ms){ requestAnimationFrame(tick); const real=Math.min(.3,(ms-last)/1000||0), dt=Math.min(.05,real); last=ms; if(!seen&&!tweens.size) return;
+    for(const w of [...tweens]){ w.t=Math.min(w.s,w.t+real); w.fn(w.e(w.t/w.s)); if(w.t>=w.s){ tweens.delete(w); w.r(); } }
+    const st=4, h=dt/st; for(let k=0;k<st;k++){ wv+=(-wob*70-wv*2.6)*h; wob+=wv*h; books.forEach(b=>{ if(b.active) return; b.pt=b===hot?1:0; b.pv+=((b.pt-b.pull)*150-b.pv*20)*h; b.pull+=b.pv*h; b.lv+=((b.lt-b.lean)*90-b.lv*10)*h; b.lean+=b.lv*h; if(b.lean<0&&b.lt===0){ b.lean=0; b.lv*=-.3; } if(reduce){ b.pull=b.pt; b.lean=b.lt; } }); }
+    daruma.rotation.z=-wob; daruma.position.x=6.05+wob*.55;                                              // weighted base: rolls, then rights itself
+    books.forEach(b=>{ if(b.active||b.intro<1) return; const a=b.lean; b.o.position.set(b.x+Math.cos(a)*b.T/2,b.y+Math.sin(a)*b.T/2,b.pull*.3); b.o.rotation.set(b.pull*.03,0,a); });
+    if(!reduce&&!narrow()){ sm.x+=(px-sm.x)*Math.min(1,dt*3); sm.y+=(py-sm.y)*Math.min(1,dt*3); }
+    const amp=cur?.15:1; cam.position.set(base.x+sm.x*amp,base.y+(cur?0:.5)-sm.y*amp*.4,base.z); cam.lookAt(base.x,base.y,cur?base.z-readAt().d:0);
+    // draw only when something moved, so an idle shelf costs nothing
+    const moving=tweens.size||Math.abs(wob)+Math.abs(wv)>.002||books.some(b=>Math.abs(b.pv)+Math.abs(b.lv)>.002||Math.abs(b.pt-b.pull)>.002), sig=cam.position.x.toFixed(3)+cam.position.y.toFixed(3)+cam.position.z.toFixed(2);
+    if(moving) still=0; else if(sig!==lastSig) still=Math.min(still,3); if(still++>4) return; lastSig=sig; R.shadowMap.needsUpdate=true; R.render(scene,cam); }
+
+  /* ---- arrival: books slide in one after another ---- */
+  frame(); new ResizeObserver(frame).observe(wrap); addEventListener('resize',frame);
+  books.forEach(b=>{ b.o.visible=reduce; b.o.position.set(b.x+b.T/2,b.y,0); }); requestAnimationFrame(tick);
+  (async()=>{ const gap=Math.min(.22,1.6/books.length);
+    await Promise.all(books.map(async(b,i)=>{ await wait(.15+i*gap); b.o.visible=true; await tween(.7,t=>b.o.position.set(b.x+b.T/2,b.y+(1-t)*.1,mix(3,0,t)),out); b.intro=1; if(b.left) b.left.pv+=.5; }));
+    busy=false; if(queued) open(queued); })();
+  window.shelf={open:i=>open(books[i]),go,close,state:()=>({busy,cur:cur&&cur.v.name,spread,calls:R.info.render.calls,tris:R.info.render.triangles}),time:(n=20)=>{ const gl=R.getContext(), px=new Uint8Array(4), a=performance.now(); for(let i=0;i<n;i++){ R.shadowMap.needsUpdate=true; R.render(scene,cam); gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px); } return (performance.now()-a)/n; }};
+}
+</script>
+<script src="assets/nav-plain.js"></script>
 </body>
 </html>

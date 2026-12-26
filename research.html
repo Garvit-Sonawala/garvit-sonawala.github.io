@@ -15,11 +15,59 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Research &ndash; Garvit Sonawala</title>
 <meta name="description" content="Research by Garvit Sonawala: rare B-meson decays, gravitational-wave parameter estimation, and dark matter freeze-out.">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/nav-plain.css">
+<style>
+.wrap{max-width:var(--maxw);margin:0 auto;padding:3.4rem 2rem 3rem}
+h2.t{font-size:clamp(1.6rem,2.5vw,2.1rem);line-height:1.16;color:var(--text)}
+.date{font-size:.78rem;color:var(--muted-2);margin:0 0 .7rem;display:flex;gap:.8rem}
+.date b{color:var(--accent);font-weight:500}
+.role{margin:.55rem 0 0;color:var(--muted-2);font-size:.88rem;line-height:1.5}
+.q{font:400 1.14rem/1.5 "Newsreader",serif;color:var(--text);margin:1.3rem 0 .8rem}
+.r{color:var(--muted);line-height:1.65;font-size:.95rem;margin:0 0 1.4rem}
+.acts{display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center}
+.acts button,.acts a{all:unset;cursor:pointer;color:var(--accent);font-size:.92rem;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-color:rgba(95,209,224,.35);text-underline-offset:5px}
+.acts button:hover,.acts a:hover{color:#fff}
+.acts :focus-visible,.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+figure{margin:0;min-width:0}
+figure canvas{display:block;width:100%;height:340px}
+.ctl{display:flex;align-items:center;gap:1rem;margin:.7rem 0 0;font-size:.86rem;color:var(--text);flex-wrap:wrap}
+.ctl label{display:flex;align-items:center;gap:.9rem;flex:1 1 260px;min-height:44px}
+.ctl label span{white-space:nowrap}
+input[type=range]{flex:1;min-width:90px;height:24px;accent-color:var(--accent);cursor:pointer}
+.ctl button{font:500 .86rem "Work Sans",sans-serif;color:var(--text);background:none;border:1px solid rgba(255,255,255,.3);border-radius:4px;min-height:44px;padding:0 1rem;cursor:pointer}
+.ctl button:hover{border-color:#fff}
+output{font:400 .84rem/1.5 "IBM Plex Mono",monospace;color:var(--accent);display:block;min-height:1.5em}
+figcaption{color:var(--muted-2);font-size:.82rem;line-height:1.55;margin-top:.5rem;max-width:68ch}
+.foot{border-top:1px solid var(--border);margin-top:4rem;padding-top:1.8rem;display:grid;grid-template-columns:1fr 2fr;gap:1.4rem 3rem;color:var(--muted);font-size:.92rem;line-height:1.6}
+.foot h2{font-size:1.15rem;color:var(--text);margin-bottom:.4rem}.foot p{margin:0 0 .5rem}
+
+.rowA{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4rem;padding:3.2rem 0;border-top:1px solid var(--border)}
+.rowA:first-of-type{padding-top:2.4rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rowA:first-of-type{border-top:0;padding-top:0}
+figcaption a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(95,209,224,.35)}
+.key{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin-top:.6rem;font-size:.82rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:.5rem}
+.key i{flex:none;width:20px;height:0;border-top:2.5px solid var(--accent)}
+.key .k-dot{width:8px;height:8px;border:0;border-radius:50%;background:var(--text)}
+.key .k-box{width:16px;height:10px;border:0;background:rgba(200,208,218,.34)}
+.key .k-dash{border-top:2px dashed #c3cad3}.key .k-amber{border-top-color:#d9a866}
+.t1 .ilj{display:none}
+.tabs{display:flex;gap:1.4rem;margin:-.7rem 0 .5rem}
+.tabs button{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-size:.9rem;color:var(--muted)}
+.tabs button:hover{color:#fff}
+.tabs button[aria-pressed=true]{color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:7px}
+@media (max-width:860px){
+  .wrap{padding:2.2rem 1.4rem 2rem}
+  .rowA,.foot{grid-template-columns:minmax(0,1fr);gap:1.8rem}
+  .rowA{padding:2.4rem 0}
+  figure canvas{height:270px}
+  .ctl label{flex-wrap:wrap;gap:.1rem .8rem;justify-content:space-between}.ctl label input{order:3;flex:1 0 100%}
+}
+</style>
 </head>
 <body>
-
-<header class="topnav">
+<header class="topnav" id="top">
   <a href="index.html" class="wordmark">Garvit Sonawala</a>
   <nav class="navlinks">
     <a href="index.html" class="navlink">About</a>
@@ -38,80 +86,89 @@
     </a>
   </div>
 </header>
+<main id="main">
+<div class="wrap">
+<h1 class="sr">Research</h1>
 
-<main class="research-main">
-  <p class="mono section-credentials">BS&ndash;MS Physics, IISER TVM (2022&ndash;2027) &middot; BS Data Science, IIT Madras (2023&ndash;present)</p>
-
-  <div class="topic-list">
-    <div class="topic-item topic-item-static">
-      <span class="topic-date mono">2026</span>
-      <span class="topic-main">
-        <span class="topic-heading">
-          <span class="topic-title">Qualified</span>
-        </span>
-        <span class="topic-sub">GATE (Physics)</span>
-      </span>
-    </div>
-
-    <button type="button" class="topic-item" data-panel="thesis">
-      <span class="topic-date mono">MAY 2026&nbsp;&ndash;&nbsp;NOW</span>
-      <span class="topic-main">
-        <span class="topic-heading">
-          <span class="topic-title">Master's Thesis, IIT Gandhinagar</span>
-          <span class="now-tag mono">Now</span>
-        </span>
-        <span class="topic-sub">Supervisor: Dr. Rusa Mandal</span>
-      </span>
-      <svg class="topic-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-
-    <button type="button" class="topic-item" data-panel="borophene">
-      <span class="topic-date mono">JAN&nbsp;&ndash;&nbsp;MAY 2026</span>
-      <span class="topic-main">
-        <span class="topic-heading">
-          <span class="topic-title">Minor Project, Computational Chemistry</span>
-        </span>
-        <span class="topic-sub">Supervisor: Dr. R. S. Swathi, IISER Thiruvananthapuram</span>
-      </span>
-      <svg class="topic-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-
-    <button type="button" class="topic-item" data-panel="tifr">
-      <span class="topic-date mono">MAY&nbsp;&ndash;&nbsp;JUL 2025</span>
-      <span class="topic-main">
-        <span class="topic-heading">
-          <span class="topic-title">Research Intern, TIFR Mumbai</span>
-        </span>
-        <span class="topic-sub">Supervisor: Dr. Achamveedu Gopakumar</span>
-      </span>
-      <svg class="topic-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-
-    <button type="button" class="topic-item" data-panel="freezeout">
-      <span class="topic-date mono">JUL&nbsp;&ndash;&nbsp;SEP 2024</span>
-      <span class="topic-main">
-        <span class="topic-heading">
-          <span class="topic-title">Research Intern, IIT Guwahati</span>
-        </span>
-        <span class="topic-sub">Supervisor: Dr. Subhaditya Bhattacharya</span>
-      </span>
-      <svg class="topic-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
+<section class="rowA">
+  <div>
+    <p class="date mono"><span>May 2026 – now</span><b>In progress</b></p>
+    <h2 class="t">Rare B-meson decays</h2>
+    <p class="role">Master's thesis, IIT Gandhinagar. Supervisor: Dr. Rusa Mandal</p>
+    <p class="q">Can a new-physics model shift the Wilson coefficients enough to explain the measured decays?</p>
+    <p class="r">I am building a modular pipeline that takes a model from its Lagrangian, through the loop diagrams, to shifts in the Wilson coefficients and then to predicted observables.</p>
+    <div class="acts"><button type="button" data-open="thesis">Read the write-up</button><a href="assets/Rare%20Decay%20poster%20presentation.pdf">Poster, SRIP 2026 (PDF)</a></div>
   </div>
+  <figure data-fig="thesis">
+    <canvas role="img" aria-label="P5 prime in five bins of dilepton mass squared: LHCb data, Standard Model prediction, and a prediction with a shifted C9"></canvas>
+    <div class="key"><span><i class="k-dot"></i>LHCb data, 2020</span><span><i class="k-box"></i>Standard Model</span><span><i class="k-line"></i>With the shift below</span></div>
+    <div class="ctl"><label><span>Shift in C₉</span><input type="range" min="-2" max="2" step="0.2" value="-1"><span class="n mono"></span></label></div>
+    <output></output>
+    <figcaption>P₅′, an angular observable of B⁰ → K*⁰μ⁺μ⁻, and the tension that motivates the thesis. Data: LHCb, <a href="https://arxiv.org/abs/2003.04831">arXiv:2003.04831</a>. Predictions computed with flavio 2.7.1. The slider is an illustration, not a thesis result.</figcaption>
+  </figure>
+</section>
 
-  <p class="presentations-label mono">Presentations</p>
-  <div class="presentations-list">
-    <p>&ldquo;<a href="assets/Rare%20Decay%20poster%20presentation.pdf">Rare Decay B &rarr; K*&#8467;&#8314;&#8467;&#8315;: From Effective Field Theory to New Physics</a>,&rdquo; poster presented at SRIP 2026, IIT Gandhinagar.</p>
-    <p>&ldquo;<a href="assets/DM%20poster%20presentation.pdf">Exploring Dark Matter Freeze-Out</a>,&rdquo; poster presented at ANVESHA 2024, IISER Thiruvananthapuram.</p>
+<section class="rowA">
+  <div>
+    <p class="date mono"><span>Jan – May 2026</span></p>
+    <h2 class="t">Boron clusters and their lowest energy</h2>
+    <p class="role">Minor project in computational chemistry, IISER Thiruvananthapuram. Supervisor: Dr. R. S. Swathi</p>
+    <p class="q">When several B₁₂ units come together, which arrangement has the lowest energy?</p>
+    <p class="r">A particle swarm with a local optimiser searched clusters of 2 to 10 units. It matches the published energies to within 1 kJ/mol up to 5 units. Beyond that the swarm gets trapped, and the gap grows to 19 kJ/mol at 10.</p>
+    <div class="acts"><button type="button" data-open="borophene">Read the write-up</button></div>
   </div>
+  <figure data-fig="borophene">
+    <div class="tabs" role="group" aria-label="Quantity shown"><button type="button" aria-pressed="true">Energy per unit</button><button type="button" aria-pressed="false">Extra stability</button></div>
+    <canvas role="img" aria-label="Energies of boron clusters from 2 to 10 units: particle swarm results against the published reference"></canvas>
+    <div class="key"><span><i class="k-line dot"></i>My swarm, full potential</span><span><i class="k-dash"></i>Published reference</span><span class="ilj"><i class="k-amber"></i>My swarm, no antiaromatic term</span></div>
+    <div class="ctl"><label><span>Units in the cluster</span><input type="range" min="2" max="10" step="1" value="5"><span class="n mono"></span></label></div>
+    <output></output>
+    <figcaption></figcaption>
+  </figure>
+</section>
+
+<section class="rowA">
+  <div>
+    <p class="date mono"><span>May – Jul 2025</span></p>
+    <h2 class="t">Gravitational waves in pulsar timing</h2>
+    <p class="role">Research intern, TIFR Mumbai. Supervisor: Dr. Achamveedu Gopakumar</p>
+    <p class="q">Can a neural network find a gravitational wave that sits below the noise?</p>
+    <p class="r">On simulated data, detection accuracy is 98% near SNR 4.5 and falls to 65% near SNR 1. A second network recovers the chirp mass, with an average error of about 11% at SNR 4.5 and about 2.4% near SNR 20.</p>
+    <div class="acts"><button type="button" data-open="tifr">Read the write-up</button></div>
+  </div>
+  <figure data-fig="tifr">
+    <div class="tabs" role="group" aria-label="Network shown"><button type="button" aria-pressed="true">Detection</button><button type="button" aria-pressed="false">Chirp mass</button></div>
+    <canvas role="img" aria-label="Test results of the two networks against signal-to-noise ratio"></canvas>
+    <div class="ctl"><label><span>Signal-to-noise ratio</span><input type="range" min="0" max="7" step="1" value="4"><span class="n mono"></span></label></div>
+    <output></output>
+    <figcaption></figcaption>
+  </figure>
+</section>
+
+<section class="rowA">
+  <div>
+    <p class="date mono"><span>Jul – Sep 2024</span></p>
+    <h2 class="t">Dark matter freeze-out</h2>
+    <p class="role">Research intern, IIT Guwahati. Supervisor: Dr. Subhaditya Bhattacharya</p>
+    <p class="q">Where does the amount of dark matter in the universe come from?</p>
+    <p class="r">I derived the equation for the relic abundance from first principles, starting with the Boltzmann equation on an expanding universe and ending with the yield that stays behind after decoupling.</p>
+    <div class="acts"><button type="button" data-open="freezeout">Read the write-up</button><a href="assets/DM%20poster%20presentation.pdf">Poster, ANVESHA 2024 (PDF)</a></div>
+  </div>
+  <figure data-fig="freezeout">
+    <canvas role="img" aria-label="Comoving yield of a dark matter particle against falling temperature, leaving equilibrium and freezing out"></canvas>
+    <div class="key"><span><i class="k-line"></i>Yield</span><span><i class="k-dash"></i>Thermal equilibrium</span></div>
+    <div class="ctl"><label><span>Annihilation rate ⟨σv⟩</span><input type="range" min="-28" max="-24" step="0.05" value="-25.6"><span class="n mono"></span></label></div>
+    <output></output>
+    <figcaption>The yield equation from the project, solved in this page for a 100 GeV particle with a constant annihilation rate. A stronger rate keeps the particle in equilibrium longer, so less of it survives.</figcaption>
+  </figure>
+</section>
+
+<div class="foot"><div><h2>Qualified</h2><p>GATE (Physics), 2026</p></div><div><h2>Presentations</h2><p>“<a href="assets/Rare%20Decay%20poster%20presentation.pdf">Rare Decay B → K*ℓ⁺ℓ⁻: From Effective Field Theory to New Physics</a>,” poster presented at SRIP 2026, IIT Gandhinagar.</p><p>“<a href="assets/DM%20poster%20presentation.pdf">Exploring Dark Matter Freeze-Out</a>,” poster presented at ANVESHA 2024, IISER Thiruvananthapuram.</p></div></div>
+</div>
 </main>
-
-<div class="panel-backdrop" id="panel-backdrop"></div>
-<aside class="side-panel" id="side-panel">
-  <button type="button" class="panel-close" id="panel-close" aria-label="Close">&times;</button>
-  <div class="panel-scroll">
-
-    <div class="panel-body" data-panel-id="thesis" hidden>
+<div class="panel-backdrop" id="bd"></div>
+<aside class="side-panel" id="sp" role="dialog" aria-modal="true" aria-label="Project details"><button type="button" class="panel-close" id="pc" aria-label="Close">&times;</button><div class="panel-scroll">
+<div class="panel-body" data-panel-id="thesis" hidden>
       <p class="panel-date mono">MAY 2026 &ndash; NOW</p>
       <div class="panel-title-row">
         <h2 class="panel-title">Master's Thesis, IIT Gandhinagar</h2>
@@ -143,7 +200,7 @@
       <p class="panel-text">I'm majoring in Physics, and I did a minor in chemistry. After finishing the coursework, I did my minor thesis, on a question in computational chemistry: boron atoms form a twelve-atom cluster called B12, a buckled, nearly hexagonal fragment of borophene, and when several B12 units come together into a larger (B12)n cluster, what's the actual lowest-energy arrangement, for n anywhere from 2 to 10?</p>
       <p class="panel-text">You can't just minimise your way there with gradient descent, because the energy landscape has a huge number of local minima and a gradient optimiser just falls into whichever one it starts closest to. I used particle swarm optimisation instead, a population of candidate structures that explore the space together and share information about the best position anyone's found, and validated it first on the classical Lennard-Jones cluster problem, where the true global-minimum energies are already published, before trusting it on the real system. That benchmarking step mattered: a plain swarm using a fully connected ("star") communication topology converged fast but collapsed to a 0% success rate by cluster size 6, while a slower, locally connected ("ring") topology held up a bit longer but still failed by the same point. Adding a local optimiser, L-BFGS-B, after every swarm iteration changed the picture completely, pushing the success rate to 100% up to size 8 and holding on partially as far as 15.</p>
       <p class="panel-text">The physical part of the problem is that B12 isn't a normal van der Waals cluster. It's a 4&pi;-electron system, so by the H&uuml;ckel rule it's antiaromatic, and stacking two antiaromatic rings face to face carries a real energy penalty that a standard dispersion potential simply doesn't know about. I used an improved Lennard-Jones potential with an explicit orientation-dependent antiaromatic correction on top, and ran the whole thing twice, once with the correction and once without, specifically to isolate its effect. That correction turns out to be worth 10 to 20 kJ/mol, large enough to rule out the face-to-face stacked geometries a plain dispersion model would otherwise favour as the global minimum.</p>
-      <p class="panel-text">Treating each 12-atom monomer as a rigid body, rather than optimising all 36 atomic coordinates per monomer independently, cut the search space for a ten-monomer cluster from 360 dimensions down to 54, which is what actually made the larger cluster sizes tractable on the HPC cluster at IISER. The results matched an independent evolutionary-algorithm reference closely for the smaller clusters, and picked out n = 6 as a genuine magic-number cluster, meaning it's anomalously stable compared to its neighbours, a result all three methods agreed on independently.</p>
+      <p class="panel-text">Treating each 12-atom monomer as a rigid body, rather than optimising all 36 atomic coordinates per monomer independently, cut the search space for a ten-monomer cluster from 360 dimensions down to 54, which is what actually made the larger cluster sizes tractable on the HPC cluster at IISER. The results matched an independent evolutionary-algorithm reference closely for the smaller clusters, within 1 kJ/mol up to n = 5. Beyond that the swarm kept getting trapped above the reference. The reference energies pick out n = 6 as a magic-number cluster, meaning it's anomalously stable compared to its neighbours. My main run shows the same peak, but a separate run with a smaller swarm does not, so I treat it as consistent with the reference rather than as independent confirmation.</p>
       <p class="panel-text">Two things stuck with me from this project: test your method on a problem where you already know the answer before trusting it on something new, and never add a correction to your model without checking what changes when you turn it off. Both are habits I try to carry into everything I build.</p>
     </div>
 
@@ -155,7 +212,7 @@
       <p class="panel-sub">Supervisor: Dr. Achamveedu Gopakumar</p>
       <p class="panel-text">Pulsar timing arrays are one of the strangest gravitational-wave detectors around: instead of an interferometer, you use millisecond pulsars themselves as cosmic clocks, spread across the galaxy, and watch for a correlated deviation in their arrival times, called a timing residual, that a slowly varying gravitational wave from a supermassive black-hole binary would leave behind. The signal you're looking for sits well below the noise floor for a huge fraction of realistic sources, which is what made this a machine learning problem as much as a physics one.</p>
       <p class="panel-text">I started by simulating twelve years of timing residuals for three real millisecond pulsars, J1909&minus;3744, J1713+0747 and J0437&minus;4715, injected with realistic Gaussian timing noise, using the 0PN quadrupole-radiation waveform for a circular supermassive black-hole binary, later extended to 2PN, which adds relativistic corrections the Newtonian approximation misses. That gave me a controlled dataset where I actually knew the true chirp mass and could dial the signal-to-noise ratio up and down to see where each method broke.</p>
-      <p class="panel-text">The first model is a 1D convolutional network that just answers one question: is there a genuine signal buried in this residual, or is it noise. It's a fairly standard architecture, three convolution-batchnorm-ReLU-pooling blocks feeding into a dense classifier, but tuning it against a synthetic dataset where you control the SNR directly is what let me actually characterise its failure mode properly: close to 98% accuracy once the SNR is around 18, degrading smoothly down to about 65% by SNR 1, rather than a hard, misleading cliff.</p>
+      <p class="panel-text">The first model is a 1D convolutional network that just answers one question: is there a genuine signal buried in this residual, or is it noise. It's a fairly standard architecture, three convolution-batchnorm-ReLU-pooling blocks feeding into a dense classifier, but tuning it against a synthetic dataset where you control the SNR directly is what let me actually characterise its failure mode properly: close to 98% accuracy once the SNR is around 4.5, degrading smoothly down to about 65% by SNR 1, rather than a hard, misleading cliff.</p>
       <p class="panel-text">The second model is a small Elman recurrent network trained to regress the chirp mass directly from the residual sequence, using mean relative error rather than raw MSE as the metric that actually matters physically. That one goes from roughly 11% error at SNR 4.5 down to about 2.4% at SNR 20, which is the kind of curve you want: useful even in a fairly noisy regime, and genuinely precise once the signal is clean. A Bayesian version of the same estimator adds calibrated uncertainty on top, so a low-confidence chirp-mass estimate actually reads as low-confidence instead of a silently wrong number.</p>
       <p class="panel-text">None of this replaces a real PTA pipeline, obviously, real detections come from correlating dozens of pulsars over decades, not three over twelve years. But it was a genuine, hands-on introduction to why the field is leaning so heavily on machine learning right now: PTA datasets are large, the signals are weak and drowned in red noise, and a well-characterised neural estimator is often faster and more honest about its own uncertainty than a brute-force matched-filter search over an enormous parameter space.</p>
     </div>
@@ -171,10 +228,95 @@
       <p class="panel-text">The physically useful move is to stop tracking the number density itself and instead track the comoving number density, or yield, Y = n/s, where s is the entropy density, because that quantity stays flat except when something is actually happening. In the radiation-dominated era, converting the time variable to x = m/T, where T is the temperature, gives a single differential equation for how Y evolves, and it has a clean interpretation once you get there: while the annihilation rate is much faster than the Hubble expansion rate, Y tracks its equilibrium value closely; once the universe expands and cools enough that the interaction rate drops below the expansion rate, the species decouples, or freezes out, and Y flattens out at whatever value it had at that moment. That frozen-in value is the relic abundance.</p>
       <p class="panel-text">It's a satisfying derivation because every approximation in it is motivated by something physical rather than just algebraic convenience, and because the same freeze-out logic, tune the annihilation cross-section and you shift where and how much freezes out, is the whole reason weakly interacting massive particles became such a popular dark matter candidate in the first place: get the cross-section roughly at the weak scale, and the freeze-out calculation spits out almost exactly the observed dark matter density, unprompted. I presented this work as a poster at ANVESHA 2024.</p>
     </div>
+</div></aside>
+<script>
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const ACC='#5fd1e0', TXT='#edf0f4', MUT='#a3acb7', AMB='#d9a866';
+const neg=(v,d)=>v.toFixed(d).replace('-','−');
+const SUP={'-':'⁻',0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'}, sup=n=>String(n).split('').map(c=>SUP[c]||c).join('');
 
-  </div>
-</aside>
+/* ---------- data, each with its source ---------- */
+// LHCb 2020 (arXiv:2003.04831), statistical and systematic errors in quadrature.
+const Q2=[[.1,.98],[1.1,2.5],[2.5,4],[4,6],[6,8]];
+const LHCB=[[.521,.098],[.365,.123],[-.150,.148],[-.439,.117],[-.583,.095]];
+// flavio 2.7.1: Standard Model value and theory error.
+const SM=[[.660,.026],[.140,.090],[-.500,.090],[-.758,.075],[-.834,.056]];
+// flavio 2.7.1: C9_bsmumu shifted by -2.0, -1.8 ... +2.0 at 4.8 GeV.
+const NP=[[.894,.604,.178,-.174,-.383],[.872,.559,.105,-.252,-.453],[.848,.514,.032,-.326,-.517],[.825,.468,-.04,-.397,-.576],[.801,.422,-.112,-.464,-.629],[.777,.375,-.183,-.526,-.677],[.753,.328,-.251,-.583,-.719],[.729,.281,-.318,-.635,-.755],[.706,.234,-.382,-.681,-.786],[.683,.187,-.443,-.722,-.813],[.66,.14,-.5,-.758,-.834],[.638,.094,-.554,-.789,-.852],[.617,.047,-.604,-.815,-.865],[.596,.001,-.649,-.837,-.875],[.575,-.044,-.69,-.855,-.882],[.555,-.09,-.727,-.868,-.887],[.536,-.135,-.759,-.879,-.888],[.518,-.179,-.787,-.886,-.888],[.499,-.223,-.812,-.891,-.886],[.482,-.266,-.832,-.893,-.882],[.465,-.308,-.848,-.893,-.877]];
+// Minor project report, May 2026, Table 1 (kJ/mol), n = 2 to 10. Reference: Zergani et al. (2024).
+const EA=[-41.490,-88.508,-141.600,-199.862,-268.312,-333.601,-400.982,-466.460,-539.013];
+const PSO=[-41.578,-89.177,-142.345,-200.304,-266.445,-324.523,-390.433,-459.575,-519.716];
+const ILJ=[-52.435,-106.757,-161.258,-217.950,-283.623,-348.753,-415.318,-476.591,-558.311];
+// TIFR notebook, CNN test accuracy (%) against combined SNR. The notebook lists SNR as sqrt(sum(p^2)) with p = signal power / noise variance
+// per pulsar (0.9, 1.7, 2.036, 3.55, 5.727, 7.043, 9.377, 18.37). Converted here to the usual sqrt(sum(p)), using p from the notebook's own signal.
+const CNN=[[1.0,65.06],[1.38,76.63],[1.51,79.36],[1.99,86.34],[2.53,91.12],[2.80,91.08],[3.23,96.51],[4.53,98.42]];
+// TIFR presentation, slide 15: mean error of the chirp mass (%), read off the plot.
+const RNN=[[4.4,11],[5.8,7],[7.2,6.2],[8.6,6],[10,5.9],[11.4,5.2],[12.8,4.5],[14.2,4.1],[15.6,3.6],[17,3.1],[18.4,2.7],[19.8,2.4],[21.2,2.5],[22.6,3]];
+// Relic abundance: dY/dx = -(lambda/x^2)(Y^2 - Yeq^2), implicit step, m = 100 GeV, g = 2, g* = 86.25.
+const GS=86.25, yeq=x=>.145*2/GS*Math.pow(x,1.5)*Math.exp(-x);
+function relic(lg){const lam=.264*Math.sqrt(GS)*1.22e19*100*(Math.pow(10,lg)/1.17e-17),pts=[];let x=1,Y=yeq(1);const k=Math.pow(1000,1/900);
+  for(let i=0;i<=900;i++){pts.push([x,Y]);const x2=x*k,a=lam*(x2-x)/(x2*x2),b=Y+a*yeq(x2)**2;Y=2*b/(1+Math.sqrt(1+4*a*b));x=x2}
+  return{pts,om:2.744e8*100*Y}}
 
-<script src="assets/script.js"></script>
+/* ---------- one small plot routine ---------- */
+function axes(cv,o){
+  const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return null;
+  cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);
+  const c=cv.getContext('2d'),w=r.width,h=r.height,L=50,R=14,T=30,B=48;c.setTransform(d,0,0,d,0,0);
+  const X=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(w-L-R),Y=v=>h-B-(v-o.y[0])/(o.y[1]-o.y[0])*(h-T-B);
+  c.lineJoin=c.lineCap='round';c.lineWidth=1;c.font='400 12px "IBM Plex Mono",monospace';
+  c.textAlign='right';o.yt.forEach(([v,t])=>{c.strokeStyle=v===o.zero?'rgba(255,255,255,.3)':'rgba(255,255,255,.08)';c.beginPath();c.moveTo(L,Y(v));c.lineTo(w-R,Y(v));c.stroke();c.fillStyle=MUT;c.fillText(t,L-9,Y(v)+4)});
+  c.strokeStyle='rgba(255,255,255,.28)';c.beginPath();c.moveTo(L,h-B);c.lineTo(w-R,h-B);c.stroke();
+  c.fillStyle=MUT;o.xt.forEach(([v,t])=>{c.textAlign=X(v)>w-R-12?'right':'center';c.fillText(t,X(v)+(X(v)>w-R-12?4:0),h-B+19)});
+  c.font='400 12.5px "Work Sans",sans-serif';c.fillStyle=TXT;c.textAlign='left';c.fillText(o.yl,4,15);c.textAlign='right';c.fillText(o.xl,w-R,h-6);
+  const line=(p,col,wd=2,dash=[])=>{c.save();c.beginPath();c.rect(L,T-6,w-L-R+6,h-T-B+6);c.clip();c.setLineDash(dash);c.strokeStyle=col;c.lineWidth=wd;c.beginPath();p.forEach((q,i)=>i?c.lineTo(X(q[0]),Y(q[1])):c.moveTo(X(q[0]),Y(q[1])));c.stroke();c.restore()};
+  const dot=(q,col,rad=4,hollow)=>{c.beginPath();c.arc(X(q[0]),Y(q[1]),rad,0,7);c.fillStyle=hollow?'#08090b':col;c.fill();if(hollow){c.strokeStyle=col;c.lineWidth=1.8;c.stroke()}};
+  const guide=v=>{c.strokeStyle='rgba(95,209,224,.35)';c.lineWidth=1;c.beginPath();c.moveTo(X(v),T);c.lineTo(X(v),h-B);c.stroke()};
+  return{c,X,Y,line,dot,guide}}
+const ticks=(a,f=v=>String(v).replace('-','−'))=>a.map(v=>[v,f(v)]);
+
+const FIG={
+ thesis:{n:v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1),draw(cv,v){
+   const p=NP[Math.round((v+2)/.2)],a=axes(cv,{x:[0,8.2],y:[-1.05,1.05],zero:0,xt:ticks([0,2,4,6,8]),yt:ticks([-1,-.5,0,.5,1],t=>neg(t,1)),xl:'q², dilepton mass squared (GeV²)',yl:'P₅′'});
+   if(a){const{c,X,Y}=a;Q2.forEach(([l,r],i)=>{const[m,e]=SM[i];c.fillStyle='rgba(200,208,218,.26)';c.fillRect(X(l),Y(m+e),X(r)-X(l),Y(m-e)-Y(m+e))});
+     Q2.forEach(([l,r],i)=>a.line([[l,p[i]],[r,p[i]]],ACC,3));
+     Q2.forEach(([l,r],i)=>{const[m,e]=LHCB[i],x=(l+r)/2;a.line([[x,m-e],[x,m+e]],TXT,1.5);a.dot([x,m],TXT,4)})}
+   return `4 to 6 GeV²: predicted ${neg(p[3],2)}, measured −0.44 ± 0.12`}},
+ borophene:{n:v=>v,tabs:[
+   {v:5,min:2,cap:'Energies from Table 1 of my report. Reference: Zergani et al. (2024), an evolutionary search. Hollow points mark sizes where no run came within 1 kJ/mol of it.'},
+   {v:6,min:3,max:9,cap:'Second energy difference, E(n+1) + E(n−1) − 2E(n). Above zero means more stable than its neighbours. Six units stands out in the published reference. My main run, shown here, has the same peak, but a separate smaller run does not. Hollow points rest on sizes where the swarm was trapped.'}],
+   draw(cv,n,t){const i=n-2,xt=ticks([2,3,4,5,6,7,8,9,10]);
+   if(!t){const f=s=>s.map((e,k)=>[k+2,e/(k+2)]),a=axes(cv,{x:[1.7,10.3],y:[-60,-15],xt,yt:ticks([-60,-50,-40,-30,-20]),xl:'Units in the cluster, n',yl:'Energy per unit (kJ/mol)'});
+     if(a){a.guide(n);a.line(f(ILJ),AMB,1.8);f(ILJ).forEach(q=>a.dot(q,AMB,3));a.line(f(EA),TXT,1.8,[6,5]);a.line(f(PSO),ACC,2.4);f(PSO).forEach((q,k)=>a.dot(q,ACC,k===i?6:4,k>3))}
+     const g=PSO[i]-EA[i];return `n = ${n}: ${neg(PSO[i],1)} kJ/mol in total, ${Math.abs(g).toFixed(1)} ${g<0?'below':'above'} the reference`}
+   const f=s=>s.slice(1,-1).map((e,k)=>[k+3,s[k+2]+s[k]-2*e]),E=f(EA),P=f(PSO),a=axes(cv,{x:[2.7,9.3],y:[-13,11],zero:0,xt:ticks([3,4,5,6,7,8,9]),yt:ticks([-10,-5,0,5,10]),xl:'Units in the cluster, n',yl:'Second energy difference (kJ/mol)'});
+   if(a){a.guide(n);a.line(P,ACC,1.6);P.forEach((q,k)=>a.dot(q,ACC,q[0]===n?6:4,q[0]>4));a.line(E,TXT,1.8,[6,5]);E.forEach(q=>a.dot(q,TXT,3))}
+   const k=n-3,s=v=>(v>0?'+':'')+neg(v,1);return `n = ${n}: reference ${s(E[k][1])}, mine ${s(P[k][1])} kJ/mol`}},
+ tifr:{tabs:[
+   {v:4,min:0,max:7,cap:'Test accuracy of the convolutional network that separates signal from noise. Simulated data: three pulsars, twelve years, 100 ns white noise. SNR is combined over the pulsars. My slides quote roughly its square, up to 18.'},
+   {v:11,min:0,max:13,cap:'Mean error of the recurrent network that recovers the chirp mass, in bins of combined SNR. Same simulated pulsars and noise.'}],
+   n:(v,t)=>(t?RNN:CNN)[v][0].toFixed(1),
+   draw(cv,i,t){const D=t?RNN:CNN,a=axes(cv,t?{x:[0,24],y:[0,12],xt:ticks([0,5,10,15,20]),yt:ticks([0,4,8,12],v=>v+'%'),xl:'Combined SNR',yl:'Mean error in chirp mass'}:{x:[0,5],y:[50,102],xt:ticks([0,1,2,3,4,5]),yt:ticks([50,60,70,80,90,100],v=>v+'%'),xl:'Combined SNR',yl:'Accuracy (50% is a coin toss)'});
+   if(a){a.guide(D[i][0]);a.line(D,ACC,2);D.forEach((q,k)=>a.dot(q,ACC,k===i?6.5:4))}
+   return t?`SNR ${D[i][0].toFixed(1)}: about ${D[i][1].toFixed(1)}% error`:`SNR ${D[i][0].toFixed(1)}: ${D[i][1].toFixed(1)}% of samples classified correctly`}},
+ freezeout:{n:v=>{const e=Math.floor(v);return (10**(v-e)).toFixed(1)+' × 10'+sup(e)+' cm³/s'},draw(cv,v){
+   const R=relic(v),lg=y=>Math.log10(Math.max(y,1e-40)),a=axes(cv,{x:[0,3],y:[-16,-2],xt:[[0,'1'],[1,'10'],[2,'100'],[3,'1000']],yt:ticks([-15,-12,-9,-6,-3],e=>'10'+sup(e)),xl:'x = m / T (time runs to the right)',yl:'Comoving yield, Y'});
+   if(a){a.line(R.pts.map(([x])=>[Math.log10(x),lg(yeq(x))]),'#aab3be',1.6,[5,5]);a.line(R.pts.map(([x,y])=>[Math.log10(x),lg(y)]),ACC,2.5)}
+   return `Relic density Ωh² = ${R.om<.01||R.om>=100?R.om.toExponential(1).replace('-','−'):R.om.toPrecision(2)} (observed: 0.12)`}}
+};
+const all=[];
+$$('figure[data-fig]').forEach(f=>{const F=FIG[f.dataset.fig],cv=$('canvas',f),inp=$('input',f),o=$('output',f),n=$('.n',f),tb=$$('.tabs button',f);let t=0;
+  const paint=()=>{const v=+inp.value;o.textContent=F.draw(cv,v,t);n.textContent=F.n(v,t);inp.setAttribute('aria-valuetext',n.textContent)};
+  const tab=i=>{t=i;const T=F.tabs[i];tb.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));inp.min=T.min;inp.max=T.max??10;inp.value=T.v;$('figcaption',f).textContent=T.cap;f.classList.toggle('t1',i===1);paint()};
+  tb.forEach((b,i)=>b.onclick=()=>tab(i));inp.oninput=paint;new ResizeObserver(paint).observe(cv);F.tabs?tab(0):paint();all.push(paint)});
+document.fonts.ready.then(()=>all.forEach(p=>p()));
+
+/* ---------- write-up panel ---------- */
+const sp=$('#sp'),bd=$('#bd'),pc=$('#pc'),rest=[$('#top'),$('#main')];let opener;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;opener=b;$$('.panel-body').forEach(x=>x.hidden=x.dataset.panelId!==b.dataset.open);sp.classList.add('is-open');bd.classList.add('is-visible');$('.panel-scroll').scrollTop=0;rest.forEach(x=>x.inert=true);pc.focus()});
+const shut=()=>{if(!sp.classList.contains('is-open'))return;sp.classList.remove('is-open');bd.classList.remove('is-visible');rest.forEach(x=>x.inert=false);opener.focus()};
+pc.onclick=bd.onclick=shut;addEventListener('keydown',e=>e.key==='Escape'&&shut());
+</script>
+<script src="assets/nav-plain.js"></script>
 </body>
 </html>

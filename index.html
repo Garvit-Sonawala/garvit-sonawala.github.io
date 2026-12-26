@@ -16,6 +16,28 @@
 <title>Garvit Sonawala</title>
 <meta name="description" content="Garvit Sonawala. Physics and Data Science, IISER Thiruvananthapuram and IIT Madras.">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/nav-plain.css">
+<style>
+/* One screen on laptops. Type and gaps follow the window height; nothing is cut off if it still does not fit. */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:0 2.4rem;margin:0}
+.edu div{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;align-items:baseline;border-top:1px solid var(--border);padding-top:.7rem}
+.edu dt{grid-column:1/-1;font:500 1.12rem/1.3 "Newsreader",serif;color:var(--text)}
+.edu dd{margin:0;font-size:.88rem;color:var(--muted)}
+.edu .mono{font-size:.78rem;color:var(--muted)}
+@media (min-width:861px){
+  body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+  .layout{flex:1;width:100%;align-items:center;align-content:center;padding-top:clamp(.6rem,2.6vh,2.4rem);padding-bottom:clamp(1rem,4.5vh,4rem)}
+  .rail{position:static;align-self:center}
+  .rail-tagline{margin:0 0 clamp(.7rem,2vh,1.4rem)}
+  .rail-photo{height:clamp(210px,42vh,330px);margin-bottom:clamp(.8rem,2.2vh,1.4rem)}
+  .rail-availability{margin:0}
+  .about-page{padding-top:0;max-width:760px}
+  .about-lede{font-size:clamp(1.2rem,3vh,1.6rem);line-height:1.42;margin-bottom:clamp(1rem,3.2vh,2rem)}
+  .edu{margin-bottom:clamp(1rem,3.2vh,2rem)}
+  .about-body p{font-size:clamp(.92rem,2.05vh,1.04rem);line-height:1.6;max-width:none;margin-bottom:clamp(.6rem,1.8vh,1.1rem)}
+}
+@media (max-width:860px){.edu{gap:0 1.4rem;margin-bottom:1.8rem}.edu div{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -49,11 +71,6 @@
       <img src="assets/profile.jpg" alt="Garvit Sonawala">
     </div>
 
-    <div class="rail-facts">
-      <span>IISER Thiruvananthapuram</span>
-      <span>BS Data Science, IIT Madras (Degree level)</span>
-    </div>
-
     <p class="rail-availability">Open to research internships and collaborations.</p>
   </aside>
 
@@ -65,7 +82,10 @@
       <p class="about-lede">
         I am a fifth-year BS-MS student in Physics at IISER Thiruvananthapuram, while also pursuing a BS in Data Science from IIT Madras, where I have completed the foundation level and both diploma levels and am currently at the degree level.
       </p>
-      <hr class="about-rule">
+      <dl class="edu">
+        <div><dt>BS&ndash;MS Physics</dt><dd>IISER TVM</dd><dd class="mono">2022&ndash;2027</dd></div>
+        <div><dt>BS Data Science</dt><dd>IIT Madras</dd><dd class="mono">2023&ndash;present</dd></div>
+      </dl>
       <div class="about-body">
         <p>
           I have worked on problems ranging from dark matter freeze-out in the early Universe and gravitational-wave searches using pulsar timing arrays to rare B-meson decays and precision tests of the Standard Model. Across these projects, I start from the underlying theory, study how the system behaves, and build the computational tools needed to turn that understanding into quantitative predictions. To read more on this, see the <a href="research.html">Research</a> page.
@@ -81,5 +101,6 @@
 
   </main>
 </div>
+<script src="assets/nav-plain.js"></script>
 </body>
 </html>

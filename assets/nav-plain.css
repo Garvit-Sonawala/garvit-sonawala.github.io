@@ -1,0 +1,37 @@
+/* Plain nav: just text on the page. Load after style.css, together with nav-plain.js.
+   Slides away while scrolling down, returns on scroll up. */
+/* The faint grid of the live site, for every page that loads this file. */
+body{
+  background-image:
+    linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-attachment: fixed;
+}
+
+.topnav{
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), background .2s ease, border-color .2s ease;
+}
+/* back on screen in the middle of a page: solid, so text never shows through */
+.topnav.is-over{ background: var(--bg); border-bottom-color: var(--border-soft); }
+.topnav.is-away{ transform: translateY(-101%); }
+.topnav:focus-within{ transform: none; }
+.navlink{ display: inline-flex; align-items: center; min-height: 40px; }
+.navicon{ min-height: 40px; }
+
+@media (max-width: 720px){
+  .topnav{ position: relative; padding-top: 0.5rem; padding-bottom: 0.3rem; transform: none; }
+  .wordmark{ white-space: nowrap; }
+  .navicon svg{ display: none; }
+  .navlink{ min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce){ .topnav{ transition: none; } }
