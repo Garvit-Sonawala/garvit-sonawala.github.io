@@ -14,7 +14,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Building &ndash; Garvit Sonawala</title>
-<meta name="description" content="Software built by Garvit Sonawala, including MindSort, a personal-assistant PWA, and CodeLore, a Claude Code documentation skill.">
+<meta name="description" content="Software built by Garvit Sonawala, including MindSort, a personal-assistant PWA, CodeLore, a Claude Code documentation skill, and dolfin, a skill that lets AI assistants watch a video.">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/nav-plain.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
@@ -125,6 +125,13 @@ const BOOKS = [
     steps:['Read the git history and the source.','Work out what changed, and why.','Write the documents, then keep them current.'],
     table:['What it writes',[['Writeup','Concept, architecture, dependencies'],['README','One-screen overview'],['Decisions','Dated log of why'],['Diagrams','Drawn from source']]],
     link:'https://github.com/Garvit-Sonawala/CodeLore', cta:'View repository', fig:figLore },
+  { name:'dolfin', kind:'Tool', cloth:'#6d5673', obi:'#e0d5da', t:.54,
+    short:'A skill that lets AI assistants watch a video',
+    text:"Ask an AI assistant about a video and it usually works from the transcript, so it misses whatever was only on the screen. dolfin gives it a way to look. It reads what was said, picks out the moments where something was shown, and checks those frames before it answers. It works with links from YouTube and many other sites, and with files on your own computer.",
+    caption:'The video plays on the left. The moment that matters is picked out and kept with the notes on the right.',
+    steps:['Read. Use the captions, or transcribe the audio locally.','Look. Take a frame wherever something was shown.','Check. Compare spoken names with the screen, then answer.'],
+    table:['What it works with',[['Links','YouTube, TED and many other sites'],['Files','Video or audio on your computer'],['Speech','Captions, or Whisper run locally'],['Screen','Slides, code, diagrams, names']]],
+    link:'https://github.com/Garvit-Sonawala/dolfin', cta:'View repository', fig:figDolfin },
   { name:'This Website', kind:'Web', cloth:'#41607a', obi:'#d5dad6', t:.5,
     short:'Hand-written HTML, CSS and JavaScript',
     text:'A personal site with three pages, written in plain HTML, CSS and JavaScript and served straight from a GitHub repository. The Building page is this shelf. It grows by one book at a time.',
@@ -168,6 +175,19 @@ function figLore(c,p,ink,acc){
   c.lineWidth=2.5; c.strokeStyle=ink; c.strokeRect(480,40,270,480);
   c.lineWidth=5; [[95,150],[135,200],[165,190],[195,205],[255,110],[295,200],[325,180],[355,205],[415,130],[455,200]].forEach(([Y,l],i)=>{ const k=seg(p,.42+i*.05,.55+i*.05); if(!k) return; c.strokeStyle=[0,4,8].includes(i)?acc:ink; c.beginPath(); c.moveTo(515,Y); c.lineTo(515+l*k,Y); c.stroke(); });
   c.strokeStyle=ink; c.lineWidth=2.5; const a=seg(p,.35,.5); if(a){ c.beginPath(); c.moveTo(320,280); c.lineTo(320+120*a,280); c.moveTo(320+120*a-14,270); c.lineTo(320+120*a,280); c.lineTo(320+120*a-14,290); c.stroke(); }
+}
+function figDolfin(c,p,ink,acc){
+  const slide=(x,y,s,k)=>{ if(!k) return; c.globalAlpha=k; c.lineWidth=2.5; c.strokeStyle=ink; c.strokeRect(x,y,340*s,200*s); c.fillStyle=acc; [[60,60],[120,95],[180,75],[240,130]].forEach(([X,h])=>c.fillRect(x+X*s,y+(175-h)*s,38*s,h*s)); c.globalAlpha=1; };
+  const play=seg(p,0,.6), hit=.42;
+  c.lineCap='round'; slide(40,40,1,1);
+  c.lineWidth=3; c.strokeStyle=ink; c.beginPath(); c.moveTo(40,280); c.lineTo(380,280); c.stroke();                                   // timeline and playhead
+  c.fillStyle=ink; c.beginPath(); c.arc(40+340*play,280,10,0,7); c.fill();
+  if(play>hit){ c.strokeStyle=acc; c.lineWidth=5; c.beginPath(); c.moveTo(40+340*hit,262); c.lineTo(40+340*hit,298); c.stroke(); }
+  c.lineWidth=5; [330,250,300,340,210].forEach((l,i)=>{ const k=seg(play,i*.2,i*.2+.2); if(!k) return; c.strokeStyle=i===2?acc:ink; c.beginPath(); c.moveTo(40,345+i*42); c.lineTo(40+l*k,345+i*42); c.stroke(); });   // what was said
+  c.lineWidth=2.5; c.strokeStyle=ink; c.strokeRect(510,40,250,480);
+  const a=seg(p,.4,.52); if(a){ c.beginPath(); c.moveTo(405,140); c.lineTo(405+80*a,140); c.moveTo(405+80*a-14,130); c.lineTo(405+80*a,140); c.lineTo(405+80*a-14,150); c.stroke(); }
+  slide(540,72,190/340,seg(p,.5,.64));
+  c.lineWidth=5; [180,190,120,185,150,90].forEach((l,i)=>{ const k=seg(p,.6+i*.06,.7+i*.06); if(!k) return; c.strokeStyle=i===0?acc:ink; c.beginPath(); c.moveTo(540,240+i*46); c.lineTo(540+l*k,240+i*46); c.stroke(); });
 }
 function figSite(c,p,ink,acc){
   c.lineWidth=3; c.strokeStyle=ink; c.fillStyle=ink; c.textAlign='center'; c.font='italic 400 27px Newsreader';
