@@ -14,7 +14,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Building &ndash; Garvit Sonawala</title>
-<meta name="description" content="Software built by Garvit Sonawala, including MindSort, a personal-assistant PWA, CodeLore, a Claude Code documentation skill, and dolfin, a skill that lets AI assistants watch a video.">
+<meta name="description" content="Software built by Garvit Sonawala, including MindSort, a personal-assistant PWA, backlore, a Claude Code documentation skill, and dolfin, a skill that lets AI assistants watch a video.">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/nav-plain.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
@@ -118,13 +118,13 @@ const BOOKS = [
     steps:['Dump. Type or say whatever is on your mind.','Organize. It works out what you meant and files it.','Plan. Every morning it suggests what to work on.'],
     table:['How a thought is sorted',[['Now','Stated urgency or a real deadline'],['Queued','Committed, no rush stated'],['Someday','A thought, not a plan']]],
     link:'https://mind-sort-eight.vercel.app/', cta:'Try it live', fig:figMind },
-  { name:'CodeLore', kind:'Tool', cloth:'#707a60', obi:'#dcd6bd', t:.58,
+  { name:'backlore', kind:'Tool', cloth:'#707a60', obi:'#dcd6bd', t:.58,
     short:'A Claude Code skill that writes documentation from git history',
-    text:"A Claude Code skill that reconstructs a project's documentation, LaTeX writeup, README, decision log, architecture diagrams, straight from its git history and source, so the docs stay honest instead of drifting out of date.",
+    text:"A Claude Code skill that reconstructs a project's documentation, a writeup (PDF, or Markdown if LaTeX isn't installed), README, decision log, architecture diagrams, straight from its git history and source, so the docs stay honest instead of drifting out of date.",
     caption:'Commits on the left are read in order and become a written page on the right.',
     steps:['Read the git history and the source.','Work out what changed, and why.','Write the documents, then keep them current.'],
     table:['What it writes',[['Writeup','Concept, architecture, dependencies'],['README','One-screen overview'],['Decisions','Dated log of why'],['Diagrams','Drawn from source']]],
-    link:'https://github.com/Garvit-Sonawala/CodeLore', cta:'View repository', fig:figLore },
+    link:'https://github.com/Garvit-Sonawala/backlore', cta:'View repository', fig:figLore },
   { name:'dolfin', kind:'Tool', cloth:'#6d5673', obi:'#e0d5da', t:.54,
     short:'A skill that lets AI assistants watch a video',
     text:"Ask an AI assistant about a video and it usually works from the transcript, so it misses whatever was only on the screen. dolfin gives it a way to look. It reads what was said, picks out the moments where something was shown, and checks those frames before it answers. It works with links from YouTube and many other sites, and with files on your own computer.",
